@@ -84,7 +84,10 @@ const enURL = locale === 'en' ? canonicalURL : alternateURL;
     <!-- Lightbox for zoomable screenshots -->
     <div class="lightbox-overlay" id="lightbox-overlay">
       <button class="lightbox-close" aria-label="Fechar imagem ampliada">&times;</button>
+      <button class="lightbox-nav lightbox-prev" id="lightbox-prev" aria-label="Imagem anterior">&#8249;</button>
       <img class="lightbox-content" id="lightbox-content" alt="" />
+      <button class="lightbox-nav lightbox-next" id="lightbox-next" aria-label="Próxima imagem">&#8250;</button>
+      <span class="lightbox-counter" id="lightbox-counter"></span>
     </div>
 
     <!-- Scroll reveal observer -->
@@ -103,15 +106,60 @@ const enURL = locale === 'en' ? canonicalURL : alternateURL;
       document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
     </script>
 
-    <!-- Lightbox for zoomable screenshots -->
+    <!-- Lightbox for zoomable screenshots, grouped as a carousel -->
     <script is:inline>
       const lightboxOverlay = document.getElementById('lightbox-overlay');
       const lightboxContent = document.getElementById('lightbox-content');
       const lightboxClose = document.querySelector('.lightbox-close');
+      const lightboxPrev = document.getElementById('lightbox-prev');
+      const lightboxNext = document.getElementById('lightbox-next');
+      const lightboxCounter = document.getElementById('lightbox-counter');
 
-      function openLightbox(src, alt) {
-        lightboxContent.src = src;
-        lightboxContent.alt = alt || '';
+      // Images that sit inside the same gallery container navigate together.
+      // Any wrapper can opt in explicitly with data-lightbox-group; otherwise
+      // we fall back to the closest known gallery wrapper or <section>.
+      const GROUP_SELECTOR =
+        '[data-lightbox-group], .screenshots-grid, .mobile-grid, .featured-screenshot-wrap, section';
+
+      function findGroupEl(img) {
+        return img.closest(GROUP_SELECTOR) || img.parentElement;
+      }
+
+      const groupMap = new Map();
+      document.querySelectorAll('img[data-lightbox]').forEach((img) => {
+        const groupEl = findGroupEl(img);
+        if (!groupMap.has(groupEl)) groupMap.set(groupEl, []);
+        groupMap.get(groupEl).push(img);
+      });
+
+      let currentGroup = [];
+      let currentIndex = 0;
+
+      function renderCurrent() {
+        const img = currentGroup[currentIndex];
+        lightboxContent.src = img.currentSrc || img.src;
+        lightboxContent.alt = img.alt || '';
+        const multi = currentGroup.length > 1;
+        lightboxPrev.hidden = !multi;
+        lightboxNext.hidden = !multi;
+        lightboxCounter.hidden = !multi;
+        if (multi) lightboxCounter.textContent = `${currentIndex + 1} / ${currentGroup.length}`;
+      }
+
+      function showPrev() {
+        currentIndex = (currentIndex - 1 + currentGroup.length) % currentGroup.length;
+        renderCurrent();
+      }
+
+      function showNext() {
+        currentIndex = (currentIndex + 1) % currentGroup.length;
+        renderCurrent();
+      }
+
+      function openLightbox(img) {
+        currentGroup = groupMap.get(findGroupEl(img)) || [img];
+        currentIndex = currentGroup.indexOf(img);
+        renderCurrent();
         lightboxOverlay.classList.add('active');
         document.body.style.overflow = 'hidden';
       }
@@ -121,17 +169,34 @@ const enURL = locale === 'en' ? canonicalURL : alternateURL;
         document.body.style.overflow = '';
       }
 
-      document.querySelectorAll('img[data-lightbox]').forEach(img => {
-        img.addEventListener('click', () => openLightbox(img.currentSrc || img.src, img.alt));
+      document.querySelectorAll('img[data-lightbox]').forEach((img) => {
+        img.addEventListener('click', () => openLightbox(img));
       });
 
       lightboxOverlay.addEventListener('click', (e) => {
         if (e.target === lightboxOverlay) closeLightbox();
       });
       lightboxClose.addEventListener('click', closeLightbox);
+      lightboxPrev.addEventListener('click', showPrev);
+      lightboxNext.addEventListener('click', showNext);
+
       document.addEventListener('keydown', (e) => {
+        if (!lightboxOverlay.classList.contains('active')) return;
         if (e.key === 'Escape') closeLightbox();
+        if (e.key === 'ArrowLeft') showPrev();
+        if (e.key === 'ArrowRight') showNext();
       });
+
+      // Swipe support for touch devices
+      let touchStartX = 0;
+      lightboxContent.addEventListener('touchstart', (e) => {
+        touchStartX = e.changedTouches[0].clientX;
+      }, { passive: true });
+      lightboxContent.addEventListener('touchend', (e) => {
+        const deltaX = e.changedTouches[0].clientX - touchStartX;
+        if (Math.abs(deltaX) < 50) return;
+        deltaX > 0 ? showPrev() : showNext();
+      }, { passive: true });
     </script>
   </body>
 </html>
@@ -192,5 +257,75 @@ const enURL = locale === 'en' ? canonicalURL : alternateURL;
   .lightbox-close:hover {
     border-color: var(--gold-primary);
     color: var(--gold-primary);
+  }
+
+  .lightbox-nav {
+    position: fixed;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 1001;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: 1px solid var(--border-accent);
+    background: var(--bg-surface);
+    color: var(--text-primary);
+    font-size: 1.75rem;
+    line-height: 1;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: border-color var(--transition), color var(--transition);
+  }
+
+  .lightbox-nav:hover {
+    border-color: var(--gold-primary);
+    color: var(--gold-primary);
+  }
+
+  .lightbox-nav[hidden] {
+    display: none;
+  }
+
+  .lightbox-prev {
+    left: var(--space-lg);
+  }
+
+  .lightbox-next {
+    right: var(--space-lg);
+  }
+
+  .lightbox-counter {
+    position: fixed;
+    bottom: var(--space-lg);
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1001;
+    padding: 4px 12px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    background: var(--bg-surface);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+  }
+
+  .lightbox-counter[hidden] {
+    display: none;
+  }
+
+  @media (max-width: 640px) {
+    .lightbox-nav {
+      width: 40px;
+      height: 40px;
+      font-size: 1.5rem;
+    }
+    .lightbox-prev {
+      left: var(--space-sm);
+    }
+    .lightbox-next {
+      right: var(--space-sm);
+    }
   }
 </style>
