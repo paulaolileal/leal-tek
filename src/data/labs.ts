@@ -107,6 +107,7 @@ export const labProjects: LabProject[] = [
     description:
       'App para dividir despesas de grupo — rolês, viagens, restaurantes — quando cada um consumiu e pagou algo diferente. Divisão igual, por item ou personalizada, com motor de acerto que calcula o menor número de transferências possível. Quem só recebe o resultado não precisa de conta: acessa por link ou QR code.',
     status: 'complete',
+    logo: '/images/splitout/sp-logo.png',
     href: '/labs/splitout',
     techStack: ['React 19', 'TypeScript', 'Vite', 'React Router', 'Tailwind CSS v4', 'shadcn/ui', 'TanStack Query', 'Zustand', 'Google Sheets API'],
     demoUrl: 'https://split.lealtek.com',

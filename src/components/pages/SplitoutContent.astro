@@ -1,12 +1,13 @@
 ---
-// Screenshots have not been captured yet — hero logo, featured screenshot and the
-// screenshots grid all render `.placeholder-box` slots instead of real <img> tags.
+// App screenshots have not been captured yet — the featured screenshot and the
+// screenshots grid render `.placeholder-box` slots instead of real <img> tags.
+// The logo is real (copied from the Splitout repo's public/logo.png).
 // Once prints are available, follow the Home Stock convention:
-//   public/images/splitout/sp-logo.png
 //   public/images/splitout/sp-<feature>-desktop.png (and -mobile where relevant)
-// Then: add `logo`/`screenshots` to the splitout entry in src/data/labs.ts, add
-// `src` to each item of `ts.screenshots` below, and swap each `.placeholder-box`
-// for the equivalent `<img data-lightbox>` used in HomeStockContent.astro.
+// Then: add `screenshots` to the splitout entry in src/data/labs.ts, add `src`
+// to each item of `ts.screenshots` below, and swap each remaining
+// `.placeholder-box` for the equivalent `<img data-lightbox>` used in
+// HomeStockContent.astro.
 import BaseLayout from '../layout/BaseLayout.astro';
 import Button from '../ui/Button.astro';
 import Badge from '../ui/Badge.astro';
@@ -44,8 +45,8 @@ const techStack = [
           <span class="hero-category section-label">{ts.category}</span>
         </div>
         <div class="hero-title-row reveal reveal-delay-1">
-          <div class="hero-logo placeholder-box" aria-hidden="true">
-            <span class="placeholder-letter">S</span>
+          <div class="hero-logo">
+            <img src="/images/splitout/sp-logo.png" alt="Splitout" width="64" height="64" />
           </div>
           <h1 class="hero-title">Splitout</h1>
         </div>
@@ -219,8 +220,14 @@ const techStack = [
   .hero-logo {
     width: 72px; height: 72px;
     border-radius: 16px;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-accent);
+    display: flex; align-items: center; justify-content: center;
+    padding: 4px;
     flex-shrink: 0;
+    overflow: hidden;
   }
+  .hero-logo img { width: 100%; height: 100%; object-fit: contain; }
 
   .hero-title   { font-size: clamp(3rem, 8vw, 6rem); font-weight: 800; line-height: 0.95; letter-spacing: -0.03em; }
   .hero-tagline { font-size: clamp(1rem, 2.2vw, 1.3rem); color: var(--gold-primary); font-weight: 600; font-family: var(--font-display); margin-bottom: var(--space-xl); }
@@ -234,13 +241,6 @@ const techStack = [
     color: var(--text-muted);
     display: flex; align-items: center; justify-content: center;
   }
-  .placeholder-letter {
-    font-family: var(--font-display);
-    font-weight: 800;
-    font-size: 1.75rem;
-    color: var(--gold-dim);
-  }
-
   /* Featured Screenshot */
   .featured-screenshot-wrap { padding-bottom: var(--space-4xl); }
   .featured-screenshot {
