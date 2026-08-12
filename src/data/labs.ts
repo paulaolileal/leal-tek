@@ -100,4 +100,16 @@ export const labProjects: LabProject[] = [
     demoUrl: 'https://stock.lealtek.com',
     githubUrl: 'https://github.com/paulaolileal/home-stock',
   },
+  {
+    id: 'splitout',
+    name: 'Splitout',
+    tagline: 'Divida o rolê, acerte as contas — sem login para quem só recebe',
+    description:
+      'App para dividir despesas de grupo — rolês, viagens, restaurantes — quando cada um consumiu e pagou algo diferente. Divisão igual, por item ou personalizada, com motor de acerto que calcula o menor número de transferências possível. Quem só recebe o resultado não precisa de conta: acessa por link ou QR code.',
+    status: 'complete',
+    href: '/labs/splitout',
+    techStack: ['React 19', 'TypeScript', 'Vite', 'React Router', 'Tailwind CSS v4', 'shadcn/ui', 'TanStack Query', 'Zustand', 'Google Sheets API'],
+    demoUrl: 'https://split.lealtek.com',
+    githubUrl: 'https://github.com/paulaolileal/splitout',
+  },
 ];

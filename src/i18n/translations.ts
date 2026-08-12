@@ -355,6 +355,61 @@ export const translations = {
       ctaBtnDemo: 'Acessar Home Stock',
     },
 
+    splitout: {
+      meta: {
+        title: 'Splitout — Divisão de Despesas em Grupo',
+        description: 'App para dividir despesas de grupo — rolês, viagens, restaurantes — com divisão por item, motor de acerto e compartilhamento sem login.',
+      },
+      category: 'Lab · Projeto Pessoal',
+      statusComplete: 'Concluído',
+      backToLabs: '← Labs',
+      tagline: 'Divida o rolê, acerte as contas — sem login para quem só recebe',
+      description: 'Rolês, viagens e restaurantes raramente terminam com todo mundo gastando (ou pagando) a mesma coisa. O Splitout calcula automaticamente quem deve quanto para quem, com um motor de acerto que gera o menor número possível de transferências — e quem só precisa ver o resultado não cria conta: acessa por link ou QR code.',
+      screenshotsSoon: 'Prints em breve',
+      conceptLabel: 'O Conceito',
+      conceptHeading: 'Cada centavo no lugar certo, sem fricção pra ninguém.',
+      concept: [
+        { title: 'Divisão por Item', description: 'Cada item de uma despesa pode ir para uma pessoa diferente, com validação automática do total — o diferencial do app frente a divisores genéricos "tudo igual".' },
+        { title: 'Motor de Acerto', description: 'Calcula os saldos do grupo e gera o menor conjunto possível de transferências para fechar as contas, mesmo com pagadores e consumidores diferentes.' },
+        { title: 'Sem Login pra Quem Recebe', description: 'Só quem cria o rolê precisa de conta Google. Os demais participantes veem seu acerto individual por link ou QR code, sem cadastro.' },
+      ],
+      screenshotsLabel: 'Capturas de Tela',
+      screenshotsHeading: 'Veja funcionando',
+      screenshots: [
+        { caption: 'Tela inicial e lista de rolês' },
+        { caption: 'Criar novo rolê' },
+        { caption: 'Adicionar despesa com divisão por item' },
+        { caption: 'Resumo do acerto — quem deve pra quem' },
+        { caption: 'Compartilhamento por link e QR code, sem login' },
+        { caption: 'Envio do acerto via WhatsApp com chave Pix' },
+      ],
+      featuresLabel: 'Funcionalidades',
+      featuresHeading: 'Tudo que você precisa para fechar as contas do grupo',
+      features: [
+        { title: 'Três Modos de Divisão', description: 'Igual, por item (com validação do total) ou personalizada, por valor ou percentual.' },
+        { title: 'Divisão Proporcional', description: 'Para cenários como diárias de Airbnb, onde o peso de cada pessoa na despesa é diferente.' },
+        { title: 'Consolidação de Rolês', description: 'Mescla múltiplos rolês em um único acerto final, evitando transferências repetidas entre as mesmas pessoas.' },
+        { title: 'Compartilhamento Sem Login', description: 'Link com snapshot compactado do relatório individual, somente leitura — quem recebe não precisa de conta.' },
+        { title: 'QR Code do Acerto', description: 'Gera um QR code do acerto individual para compartilhar rapidamente em pessoa.' },
+        { title: 'WhatsApp com Pix', description: 'Envia o acerto direto pelo WhatsApp, com máscara de telefone e chave Pix opcional já no texto.' },
+      ],
+      archLabel: 'Arquitetura',
+      archHeading: 'Camadas separadas, backend trocável',
+      archDesc: 'Arquitetura em camadas onde o domínio nunca depende de infraestrutura. O motor de cálculo de saldos e o consolidador de rolês são funções puras, testadas isoladamente — trocar o Google Sheets por outro backend significa implementar um novo repositório, sem tocar no domínio.',
+      archLayers: [
+        { name: 'Presentation', description: 'Componentes React e rotas (React Router) para rolês, despesas, acerto e configurações.' },
+        { name: 'Application', description: 'Hooks e casos de uso que orquestram o cálculo de saldos e a geração de links/QR codes de compartilhamento.' },
+        { name: 'Domain', description: 'Motor de cálculo de saldos (engine) e consolidação de rolês (consolidate) — funções puras, cobertas por testes com Vitest.' },
+        { name: 'Infrastructure', description: 'Google Sheets API e Google Drive API como armazenamento, com autenticação via backend compartilhado lealtek-api (Authorization Code + PKCE).' },
+      ],
+      stackLabel: 'Stack Tecnológica',
+      stackHeading: 'O que faz funcionar',
+      ctaHeading: 'Veja o código-fonte',
+      ctaText: 'Projeto pessoal de código aberto, disponível publicamente em split.lealtek.com.',
+      ctaBtn: 'Ver no GitHub',
+      ctaBtnDemo: 'Acessar Splitout',
+    },
+
     games: {
       meta: {
         title: 'Jogos',
@@ -561,6 +616,10 @@ export const translations = {
       'home-stock': {
         tagline: 'Controle de estoque doméstico — Google Sheets como banco de dados',
         description: 'Mantém o inventário da casa (despensa, geladeira, banheiro, limpeza) atualizado em segundos, com lista de compras gerada automaticamente a partir dos itens abaixo do mínimo. Scanner de código de barras preenche produtos automaticamente via Open Food Facts. Zero backend próprio, zero mensalidade — os dados vivem na sua própria planilha do Google Drive.',
+      },
+      splitout: {
+        tagline: 'Divida o rolê, acerte as contas — sem login para quem só recebe',
+        description: 'App para dividir despesas de grupo — rolês, viagens, restaurantes — quando cada um consumiu e pagou algo diferente. Divisão igual, por item ou personalizada, com motor de acerto que calcula o menor número de transferências possível. Quem só recebe o resultado não precisa de conta: acessa por link ou QR code.',
       },
     },
 
@@ -1071,6 +1130,61 @@ export const translations = {
       ctaBtnDemo: 'Open Home Stock',
     },
 
+    splitout: {
+      meta: {
+        title: 'Splitout — Group Expense Splitting',
+        description: 'App for splitting group expenses — hangouts, trips, restaurants — with per-item splits, a settlement engine, and no-login sharing.',
+      },
+      category: 'Lab · Personal Project',
+      statusComplete: 'Complete',
+      backToLabs: '← Labs',
+      tagline: 'Split the hangout, settle the bill — no login for those who just receive it',
+      description: 'Hangouts, trips, and restaurant bills rarely end with everyone spending (or paying) the same amount. Splitout automatically calculates who owes what to whom, with a settlement engine that generates the smallest possible set of transfers — and anyone who just needs to see the result doesn\'t create an account: they access it via a link or QR code.',
+      screenshotsSoon: 'Screenshots coming soon',
+      conceptLabel: 'The Concept',
+      conceptHeading: 'Every cent in the right place, no friction for anyone.',
+      concept: [
+        { title: 'Per-Item Splitting', description: 'Each item in an expense can go to a different person, with automatic total validation — the app\'s key differentiator over generic "split it all evenly" tools.' },
+        { title: 'Settlement Engine', description: 'Calculates the group\'s balances and generates the smallest possible set of transfers to close accounts, even with different payers and consumers.' },
+        { title: 'No Login to Receive', description: 'Only the person who creates the hangout needs a Google account. Other participants see their individual settlement via link or QR code, no sign-up required.' },
+      ],
+      screenshotsLabel: 'Screenshots',
+      screenshotsHeading: 'See it in action',
+      screenshots: [
+        { caption: 'Home screen and list of hangouts' },
+        { caption: 'Create a new hangout' },
+        { caption: 'Add an expense with per-item splitting' },
+        { caption: 'Settlement summary — who owes whom' },
+        { caption: 'Sharing via link and QR code, no login' },
+        { caption: 'Sending the settlement via WhatsApp with a Pix key' },
+      ],
+      featuresLabel: 'Features',
+      featuresHeading: 'Everything you need to settle the group\'s bill',
+      features: [
+        { title: 'Three Split Modes', description: 'Equal, per-item (with total validation), or custom, by amount or percentage.' },
+        { title: 'Proportional Splitting', description: 'For scenarios like Airbnb nightly rates, where each person\'s share of the expense differs.' },
+        { title: 'Hangout Consolidation', description: 'Merges multiple hangouts into a single final settlement, avoiding repeated transfers between the same people.' },
+        { title: 'No-Login Sharing', description: 'Link with a compressed snapshot of the individual report, read-only — whoever receives it doesn\'t need an account.' },
+        { title: 'Settlement QR Code', description: 'Generates a QR code of the individual settlement for quick in-person sharing.' },
+        { title: 'WhatsApp with Pix', description: 'Sends the settlement directly via WhatsApp, with phone number masking and an optional Pix key already in the text.' },
+      ],
+      archLabel: 'Architecture',
+      archHeading: 'Separated layers, swappable backend',
+      archDesc: 'Layered architecture where the domain never depends on infrastructure. The balance-calculation engine and the hangout consolidator are pure functions, tested in isolation — swapping Google Sheets for another backend means implementing a new repository, without touching the domain.',
+      archLayers: [
+        { name: 'Presentation', description: 'React components and routes (React Router) for hangouts, expenses, settlement, and settings.' },
+        { name: 'Application', description: 'Hooks and use cases that orchestrate balance calculation and the generation of sharing links/QR codes.' },
+        { name: 'Domain', description: 'Balance-calculation engine and hangout consolidation — pure functions, covered by Vitest tests.' },
+        { name: 'Infrastructure', description: 'Google Sheets API and Google Drive API as storage, with authentication via the shared lealtek-api backend (Authorization Code + PKCE).' },
+      ],
+      stackLabel: 'Tech Stack',
+      stackHeading: 'What powers it',
+      ctaHeading: 'View the source code',
+      ctaText: 'Open-source personal project, publicly available at split.lealtek.com.',
+      ctaBtn: 'View on GitHub',
+      ctaBtnDemo: 'Open Splitout',
+    },
+
     games: {
       meta: {
         title: 'Games',
@@ -1277,6 +1391,10 @@ export const translations = {
       'home-stock': {
         tagline: 'Home inventory tracking — Google Sheets as your database',
         description: 'Keeps your household inventory (pantry, fridge, bathroom, cleaning supplies) up to date in seconds, with a shopping list generated automatically from items below their minimum quantity. Barcode scanner fills in products automatically via Open Food Facts. Zero own backend, zero monthly fee — data lives in your own Google Drive spreadsheet.',
+      },
+      splitout: {
+        tagline: 'Split the hangout, settle the bill — no login for those who just receive it',
+        description: 'App for splitting group expenses — hangouts, trips, restaurants — when everyone consumed and paid something different. Equal, per-item, or custom splitting, with a settlement engine that calculates the smallest possible set of transfers. Whoever just needs to see the result doesn\'t need an account: they access it via link or QR code.',
       },
     },
 
