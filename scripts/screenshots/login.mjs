@@ -7,10 +7,13 @@
 // Usage:
 //   node scripts/screenshots/login.mjs splitout
 //   node scripts/screenshots/login.mjs pokemon-world https://pokemon.lealtek.com
+//   node scripts/screenshots/login.mjs pokemon-world   (after the URL was given once — see known-urls.json)
 //
 // The second form works for any repo, even one with no entry in
 // targets.mjs yet — the session is saved under that id regardless, ready
-// for whenever a full target (with its pages/routes) gets added.
+// for whenever a full target (with its pages/routes) gets added. The URL
+// is also remembered in known-urls.json, so later runs (here or in
+// capture.mjs) don't need to repeat it.
 
 import fs from 'node:fs';
 import path from 'node:path';
@@ -18,6 +21,7 @@ import readline from 'node:readline/promises';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
 import { targets } from './targets.mjs';
+import { loadKnownUrls, rememberUrl } from './knownUrls.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const authDir = path.join(__dirname, '.auth');
@@ -34,16 +38,18 @@ async function main() {
   }
 
   if (!target) {
-    if (!urlArg) {
+    const url = urlArg ?? loadKnownUrls()[id];
+    if (!url) {
       console.error(
-        `"${id}" não está em targets.mjs ainda. Passe a URL publicada para logar mesmo assim: ` +
+        `"${id}" não está em targets.mjs nem em known-urls.json ainda. Passe a URL publicada: ` +
           `npm run screenshots:login -- ${id} https://...`,
       );
       process.exitCode = 1;
       return;
     }
-    target = { id, name: id, baseUrl: urlArg, requiresAuth: true };
-    console.log(`"${id}" ainda não está em targets.mjs — logando ad-hoc em ${urlArg}.`);
+    target = { id, name: id, baseUrl: url, requiresAuth: true };
+    rememberUrl(id, url);
+    console.log(`"${id}" ainda não está em targets.mjs — logando ad-hoc em ${url}.`);
     console.log('A sessão fica salva; adicione um target completo (rotas etc.) quando for gerar os prints de verdade.');
   } else if (urlArg && urlArg !== target.baseUrl) {
     console.log(`Usando a URL informada (${urlArg}) em vez de ${target.baseUrl}, cadastrada em targets.mjs.`);

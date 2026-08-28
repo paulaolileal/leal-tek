@@ -35,7 +35,10 @@ Chromium is already installed via `npx playwright install chromium`
    npm run screenshots:login -- pokemon-world https://pokemon.lealtek.com
    ```
    The session sits there ready for whenever a full target (routes, pages)
-   gets added below — you don't need to wait for that to log in.
+   gets added below — you don't need to wait for that to log in. The URL
+   only needs to be typed this once: it's remembered in `known-urls.json`
+   (git-tracked, just id → URL — see `knownUrls.mjs`), so `npm run
+   screenshots:login -- pokemon-world` (no URL) works from then on too.
 
 2. **Capture screenshots**:
    ```bash
@@ -47,10 +50,11 @@ Chromium is already installed via `npx playwright install chromium`
    site's screenshots.
 
    Also works ad-hoc for a repo not in `targets.mjs` yet, same as login —
-   pass the URL and, optionally, which routes to capture (defaults to just
-   `/`):
+   give the URL once (or skip it if login.mjs already remembered it) and,
+   optionally, which routes to capture (defaults to just `/`):
    ```bash
    npm run screenshots -- pokemon-world https://pokemon.lealtek.com /home /battle
+   npm run screenshots -- pokemon-world /home /battle   # URL already known
    ```
    This only does plain navigation + screenshot at both viewports, filed as
    `<id>-<route>-<viewport>.png` — no clicks, typing, or tabs. A screen that
@@ -68,6 +72,11 @@ Some screens need a real record id (a specific rolê, board, product) that
 only exists in your own account data — those are left as `todo` entries so
 the tool doesn't guess a wrong selector. Fill in a hardcoded `path` (e.g.
 `/role/abc123`) or a `click` step once you know it, and drop `todo`.
+
+Promoting a repo from `known-urls.json` (ad-hoc) to a full `targets.mjs`
+entry: copy its `baseUrl` over, flesh out `pages` with real routes/steps,
+then remove its line from `known-urls.json` — `targets.mjs` is checked
+first either way, so leaving it isn't harmful, just redundant.
 
 ## Notes
 

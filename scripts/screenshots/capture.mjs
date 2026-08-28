@@ -6,11 +6,13 @@
 // Usage:
 //   node scripts/screenshots/capture.mjs                          # all targets in targets.mjs
 //   node scripts/screenshots/capture.mjs splitout                 # one target from targets.mjs
-//   node scripts/screenshots/capture.mjs pokemon-world https://pokemon.lealtek.com [/rota1 /rota2 ...]
+//   node scripts/screenshots/capture.mjs pokemon-world [https://pokemon.lealtek.com] [/rota1 /rota2 ...]
 //     ^ ad-hoc: works for a repo not in targets.mjs yet, as long as its
-//       session was saved (screenshots:login). Defaults to just "/" when no
-//       routes are given. Screens needing clicks/typing/tabs still need a
-//       real target in targets.mjs — this is the plain-navigation fallback.
+//       session was saved (screenshots:login). The URL only needs to be
+//       typed once — login.mjs/capture.mjs remember it in known-urls.json.
+//       Defaults to just "/" when no routes are given. Screens needing
+//       clicks/typing/tabs still need a real target in targets.mjs — this
+//       is the plain-navigation fallback.
 
 import fs from 'node:fs';
 import path from 'node:path';
@@ -18,6 +20,7 @@ import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
 import { targets } from './targets.mjs';
 import { VIEWPORTS } from './viewports.mjs';
+import { loadKnownUrls, rememberUrl } from './knownUrls.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const authDir = path.join(__dirname, '.auth');
@@ -132,7 +135,14 @@ function buildAdHocTarget(id, url, routePaths) {
 }
 
 async function main() {
-  const [requestedId, urlArg, ...pathArgs] = process.argv.slice(2);
+  const [requestedId, ...rest] = process.argv.slice(2);
+  // The URL is optional past the id (it may already be remembered in
+  // known-urls.json) — only treat the next arg as a URL if it looks like
+  // one, otherwise everything after the id is route paths.
+  const hasUrlArg = /^https?:\/\//.test(rest[0] ?? '');
+  const urlArg = hasUrlArg ? rest[0] : undefined;
+  const pathArgs = hasUrlArg ? rest.slice(1) : rest;
+
   let list;
 
   if (!requestedId) {
@@ -142,17 +152,19 @@ async function main() {
     if (target && urlArg) {
       target = { ...target, baseUrl: urlArg };
     } else if (!target) {
-      if (!urlArg) {
+      const url = urlArg ?? loadKnownUrls()[requestedId];
+      if (!url) {
         console.error(
-          `Nenhum target "${requestedId}" em targets.mjs. Disponíveis: ${targets.map((t) => t.id).join(', ')}\n` +
+          `Nenhum target "${requestedId}" em targets.mjs nem em known-urls.json. Disponíveis: ${targets.map((t) => t.id).join(', ')}\n` +
             `Para um repo novo, passe a URL: npm run screenshots -- ${requestedId} https://...`,
         );
         process.exitCode = 1;
         return;
       }
-      target = buildAdHocTarget(requestedId, urlArg, pathArgs);
+      if (urlArg) rememberUrl(requestedId, urlArg);
+      target = buildAdHocTarget(requestedId, url, pathArgs);
       console.log(
-        `"${requestedId}" não está em targets.mjs — capturando ad-hoc de ${urlArg} ` +
+        `"${requestedId}" não está em targets.mjs — capturando ad-hoc de ${url} ` +
           `(rotas: ${target.pages.map((p) => p.path).join(', ')}).`,
       );
     }
