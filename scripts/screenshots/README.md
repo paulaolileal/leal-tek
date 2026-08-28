@@ -39,12 +39,22 @@ Chromium is already installed via `npx playwright install chromium`
 
 2. **Capture screenshots**:
    ```bash
-   npm run screenshots -- splitout   # one target
+   npm run screenshots -- splitout   # one target from targets.mjs
    npm run screenshots               # all targets in targets.mjs
    ```
    Output lands in `public/images/<id>/`, overwriting existing files with
    the same name — re-run any time the app's UI changes to refresh the
    site's screenshots.
+
+   Also works ad-hoc for a repo not in `targets.mjs` yet, same as login —
+   pass the URL and, optionally, which routes to capture (defaults to just
+   `/`):
+   ```bash
+   npm run screenshots -- pokemon-world https://pokemon.lealtek.com /home /battle
+   ```
+   This only does plain navigation + screenshot at both viewports, filed as
+   `<id>-<route>-<viewport>.png` — no clicks, typing, or tabs. A screen that
+   needs those (or a nicer file prefix) still wants a real entry below.
 
 ## Adding or fixing a target
 

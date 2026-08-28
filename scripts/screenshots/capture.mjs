@@ -4,8 +4,13 @@
 // format and scripts/screenshots/README.md for usage.
 //
 // Usage:
-//   node scripts/screenshots/capture.mjs             # all targets
-//   node scripts/screenshots/capture.mjs splitout     # one target
+//   node scripts/screenshots/capture.mjs                          # all targets in targets.mjs
+//   node scripts/screenshots/capture.mjs splitout                 # one target from targets.mjs
+//   node scripts/screenshots/capture.mjs pokemon-world https://pokemon.lealtek.com [/rota1 /rota2 ...]
+//     ^ ad-hoc: works for a repo not in targets.mjs yet, as long as its
+//       session was saved (screenshots:login). Defaults to just "/" when no
+//       routes are given. Screens needing clicks/typing/tabs still need a
+//       real target in targets.mjs — this is the plain-navigation fallback.
 
 import fs from 'node:fs';
 import path from 'node:path';
@@ -57,7 +62,8 @@ async function captureTarget(browser, target) {
     const authPath = path.join(authDir, `${target.id}.json`);
     if (!fs.existsSync(authPath)) {
       console.warn(
-        `  pulado: sem sessão salva. Rode "npm run screenshots:login -- ${target.id}" primeiro.`,
+        `  pulado: sem sessão salva. Rode "npm run screenshots:login -- ${target.id}` +
+          `${target.adHoc ? ` ${target.baseUrl}` : ''}" primeiro.`,
       );
       return;
     }
@@ -90,7 +96,7 @@ async function captureTarget(browser, target) {
         }
         await page.waitForTimeout(shot.settleMs ?? 400); // let animations/fonts settle
 
-        const fileName = `${target.prefix}-${shot.name}-${viewportKey}.png`;
+        const fileName = `${target.prefix ?? target.id}-${shot.name}-${viewportKey}.png`;
         await page.screenshot({
           path: path.join(outDir, fileName),
           fullPage: shot.fullPage ?? false,
@@ -105,16 +111,52 @@ async function captureTarget(browser, target) {
   }
 }
 
-async function main() {
-  const requestedId = process.argv[2];
-  const list = requestedId ? targets.filter((t) => t.id === requestedId) : targets;
+function pathToName(routePath) {
+  const slug = routePath
+    .replace(/^\/+|\/+$/g, '')
+    .replace(/[^a-zA-Z0-9]+/g, '-')
+    .toLowerCase();
+  return slug || 'home';
+}
 
-  if (list.length === 0) {
-    console.error(
-      `Nenhum target "${requestedId}". Disponíveis: ${targets.map((t) => t.id).join(', ')}`,
-    );
-    process.exitCode = 1;
-    return;
+function buildAdHocTarget(id, url, routePaths) {
+  const paths = routePaths.length > 0 ? routePaths : ['/'];
+  return {
+    id,
+    name: id,
+    baseUrl: url,
+    requiresAuth: true,
+    adHoc: true,
+    pages: paths.map((p) => ({ name: pathToName(p), path: p })),
+  };
+}
+
+async function main() {
+  const [requestedId, urlArg, ...pathArgs] = process.argv.slice(2);
+  let list;
+
+  if (!requestedId) {
+    list = targets;
+  } else {
+    let target = targets.find((t) => t.id === requestedId);
+    if (target && urlArg) {
+      target = { ...target, baseUrl: urlArg };
+    } else if (!target) {
+      if (!urlArg) {
+        console.error(
+          `Nenhum target "${requestedId}" em targets.mjs. Disponíveis: ${targets.map((t) => t.id).join(', ')}\n` +
+            `Para um repo novo, passe a URL: npm run screenshots -- ${requestedId} https://...`,
+        );
+        process.exitCode = 1;
+        return;
+      }
+      target = buildAdHocTarget(requestedId, urlArg, pathArgs);
+      console.log(
+        `"${requestedId}" não está em targets.mjs — capturando ad-hoc de ${urlArg} ` +
+          `(rotas: ${target.pages.map((p) => p.path).join(', ')}).`,
+      );
+    }
+    list = [target];
   }
 
   const browser = await chromium.launch();
