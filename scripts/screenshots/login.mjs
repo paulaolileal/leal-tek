@@ -34,8 +34,21 @@ async function main() {
 
   fs.mkdirSync(authDir, { recursive: true });
 
-  const browser = await chromium.launch({ headless: false });
-  const context = await browser.newContext();
+  // Google's OAuth login blocks the default Playwright Chromium with
+  // "this browser or app may not be secure" — it detects the
+  // CDP-automation fingerprint (navigator.webdriver, the
+  // --enable-automation flag). Launching the real, installed Edge and
+  // stripping those tells is enough to pass through normally.
+  const browser = await chromium.launch({
+    channel: 'msedge',
+    headless: false,
+    args: ['--disable-blink-features=AutomationControlled'],
+    ignoreDefaultArgs: ['--enable-automation'],
+  });
+  const context = await browser.newContext({ viewport: null });
+  await context.addInitScript(() => {
+    Object.defineProperty(navigator, 'webdriver', { get: () => undefined });
+  });
   const page = await context.newPage();
   await page.goto(target.baseUrl);
 

@@ -7,7 +7,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ## [Unreleased]
 
 ### Added
-- Add a Playwright-based screenshot tool (`scripts/screenshots/`) that captures desktop + mobile screenshots of the published lab apps (splitout, sheet-budget, home-stock, meta-board, syncr) and writes them into `public/images/<id>/`, following the existing `<prefix>-<name>-<viewport>.png` naming convention. Auth-gated apps reuse a one-time saved login session (`npm run screenshots:login -- <id>`) instead of logging in on every run. Run via `npm run screenshots [-- <id>]`.
+- Add a Playwright-based screenshot tool (`scripts/screenshots/`) that captures desktop + mobile screenshots of the published lab apps (splitout, sheet-budget, home-stock, meta-board, syncr) and writes them into `public/images/<id>/`, following the existing `<prefix>-<name>-<viewport>.png` naming convention. Auth-gated apps reuse a one-time saved login session (`npm run screenshots:login -- <id>`) instead of logging in on every run. Run via `npm run screenshots [-- <id>]`. The login helper launches the real installed Edge with its automation fingerprint hidden, since Google's OAuth login otherwise rejects the default Playwright Chromium as an unsafe/automated browser.
 
 ## [2026-08-28]
 
