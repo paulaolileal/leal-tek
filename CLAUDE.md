@@ -8,9 +8,11 @@ Site estático portfolio/empresa da Paula Leal. Deploy em `lealtek.com` via Digi
 
 ## Commands
 ```bash
-npm run dev       # dev server em localhost:4321
-npm run build     # gera dist/ (output estático)
-npm run preview   # preview local do dist/
+npm run dev                    # dev server em localhost:4321
+npm run build                  # gera dist/ (output estático)
+npm run preview                # preview local do dist/
+npm run screenshots            # captura screenshots dos labs publicados (ver scripts/screenshots/README.md)
+npm run screenshots:login -- <id>  # salva sessão logada de um lab (necessário antes do primeiro capture)
 ```
 
 ## Tech Stack
@@ -136,6 +138,11 @@ Conteúdo markdown aqui...
 - `Product.status`: `'active' | 'wip'`
 - `LabProject.status`: `'active' | 'wip' | 'complete'`
 - `Game` requer campos extras: `howToPlay: string[]`, `features: string[]`, `players: string`, `playTime: string`, `demoUrl: string` (obrigatório)
+- Screenshots: gerar/atualizar via `npm run screenshots -- <id>` (ver Screenshot Tool abaixo) em vez de tirar prints manualmente
+
+## Screenshot Tool
+
+`scripts/screenshots/` automatiza a captura de prints (desktop + mobile) dos labs publicados via Playwright, salvando direto em `public/images/<id>/` na convenção `<prefix>-<name>-<viewport>.png`. Apps com login usam sessão salva (`npm run screenshots:login -- <id>`, uma vez), reaproveitada nas capturas seguintes. Config dos alvos (URL, rotas, passos de navegação) em `scripts/screenshots/targets.mjs`. Detalhes completos em `scripts/screenshots/README.md`.
 
 ## Deploy (DigitalOcean)
 - Build command: `npm run build`

@@ -26,3 +26,6 @@ Thumbs.db
 
 # Astro
 .astro/
+
+# Saved login sessions for the screenshot tool (cookies/localStorage — never commit)
+scripts/screenshots/.auth/

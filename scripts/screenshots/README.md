@@ -1,0 +1,58 @@
+---
+title: Screenshot Tool
+tags: [tooling, screenshots, playwright, labs]
+date: 2026-08-28
+---
+
+# Screenshot tool
+
+Captures desktop + mobile screenshots of the published lab apps
+(`*.lealtek.com`) with Playwright and writes them straight into
+`public/images/<id>/`, following the naming convention already used by
+`src/data/labs.ts`: `<prefix>-<name>-<desktop|mobile>.png`.
+
+## First-time setup
+
+Chromium is already installed via `npx playwright install chromium`
+(run once per machine — not needed again unless Playwright is reinstalled).
+
+## Usage
+
+1. **Log in once per app** (saves cookies/localStorage to
+   `scripts/screenshots/.auth/<id>.json`, git-ignored):
+   ```bash
+   npm run screenshots:login -- splitout
+   ```
+   A real browser window opens on the app's URL. Log in by hand (Google
+   OAuth included), come back to the terminal, press Enter. Re-run this
+   whenever a saved session expires (capture.mjs will tell you when it's
+   missing).
+
+2. **Capture screenshots**:
+   ```bash
+   npm run screenshots -- splitout   # one target
+   npm run screenshots               # all targets in targets.mjs
+   ```
+   Output lands in `public/images/<id>/`, overwriting existing files with
+   the same name — re-run any time the app's UI changes to refresh the
+   site's screenshots.
+
+## Adding or fixing a target
+
+Edit `targets.mjs` — each target is `{ id, name, prefix, baseUrl,
+requiresAuth, pages }`. Each entry in `pages` navigates to `baseUrl + path`,
+runs optional `steps` (click/wait), then screenshots at every viewport in
+`viewports.mjs`. See the comments at the top of `targets.mjs` for the full
+steps vocabulary.
+
+Some screens need a real record id (a specific rolê, board, product) that
+only exists in your own account data — those are left as `todo` entries so
+the tool doesn't guess a wrong selector. Fill in a hardcoded `path` (e.g.
+`/role/abc123`) or a `click` step once you know it, and drop `todo`.
+
+## Notes
+
+- Targets capture from the **published** app (`demoUrl`), not a local dev
+  server — keeps this tool decoupled from each sibling project's own setup.
+- After refreshing screenshots for a lab, update its `screenshots` array in
+  `src/data/labs.ts` (or `products.ts`/`games.ts`) if filenames changed.

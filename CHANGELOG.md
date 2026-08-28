@@ -7,6 +7,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ## [Unreleased]
 
 ### Added
+- Add a Playwright-based screenshot tool (`scripts/screenshots/`) that captures desktop + mobile screenshots of the published lab apps (splitout, sheet-budget, home-stock, meta-board, syncr) and writes them into `public/images/<id>/`, following the existing `<prefix>-<name>-<viewport>.png` naming convention. Auth-gated apps reuse a one-time saved login session (`npm run screenshots:login -- <id>`) instead of logging in on every run. Run via `npm run screenshots [-- <id>]`.
+
+## [2026-08-28]
+
+### Added
 - Add Splitout lab (group expense splitting app) with a full documentation page, following the same detail-page pattern as Home Stock: hero, concept, features, screenshots, architecture, and tech stack, in both pt and en locales, using the app's real logo and screenshots. Includes a dedicated mobile screenshots section (phone-shaped thumbnails) alongside the desktop grid.
 
 ### Changed
