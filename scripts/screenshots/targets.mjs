@@ -14,8 +14,15 @@
 //   { goto: '/path' }                          navigate (relative to baseUrl)
 //   { click: 'css selector' }                  page.click()
 //   { clickRole: { role: 'tab', name: 'X' } }  page.getByRole(role, { name }).click()
+//   { fill: { selector: 'css selector', text: 'X' } }  page.fill() — type into a field
+//   { press: { selector: 'css selector', key: 'Enter' } }  page.press() — e.g. submit a search
 //   { waitForSelector: 'css selector' }
 //   { waitForTimeout: ms }
+//
+// Search screens usually need a `fill` (+ `press: { key: 'Enter' }` if the
+// results only load after submitting, not just on keystroke) so the print
+// isn't just an empty state — see home-stock's and syncr's "busca"/"search"
+// pages below for both variants.
 //
 // A `pages` entry with `todo: '...'` is skipped with a warning — it marks a
 // screen that needs data-specific info (a real record id) or a UI flow this
@@ -81,7 +88,15 @@ export const targets = [
     requiresAuth: true,
     pages: [
       { name: 'inventario', path: '/' },
-      { name: 'busca', path: '/buscar' },
+      {
+        // Filters client-side as you type, no submit needed — a fill is enough.
+        name: 'busca',
+        path: '/buscar',
+        steps: [
+          { fill: { selector: 'input[placeholder="Café, arroz, papel..."]', text: 'arroz' } },
+          { waitForTimeout: 300 },
+        ],
+      },
       { name: 'compras', path: '/compras' },
       { name: 'novo-produto', path: '/adicionar' },
       { name: 'ajustes', path: '/configuracoes' },
@@ -118,7 +133,27 @@ export const targets = [
       { name: 'crates', path: '/crates' },
       { name: 'watchlist', path: '/crates/watchlist' },
       { name: 'planner', path: '/planner' },
-      { name: 'busca', path: '/search' },
+      {
+        // Results only load after the search form is submitted (it's driven
+        // by a `?q=` URL param), so fill + Enter, then wait for the fetch.
+        name: 'busca',
+        path: '/search',
+        steps: [
+          {
+            fill: {
+              selector: 'input[placeholder="Buscar filmes, séries, jogos..."]',
+              text: 'Interestelar',
+            },
+          },
+          {
+            press: {
+              selector: 'input[placeholder="Buscar filmes, séries, jogos..."]',
+              key: 'Enter',
+            },
+          },
+          { waitForTimeout: 1200 },
+        ],
+      },
       { name: 'configuracoes', path: '/settings' },
     ],
   },

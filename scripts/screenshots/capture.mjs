@@ -25,6 +25,10 @@ async function runStep(page, target, step) {
     await page.click(step.click);
   } else if (step.clickRole) {
     await page.getByRole(step.clickRole.role, { name: step.clickRole.name }).click();
+  } else if (step.fill) {
+    await page.fill(step.fill.selector, step.fill.text);
+  } else if (step.press) {
+    await page.press(step.press.selector, step.press.key);
   } else if (step.waitForSelector) {
     await page.waitForSelector(step.waitForSelector);
   } else if (step.waitForTimeout) {
