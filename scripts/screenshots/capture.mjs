@@ -18,9 +18,20 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const authDir = path.join(__dirname, '.auth');
 const publicImagesDir = path.join(__dirname, '..', '..', 'public', 'images');
 
+// All the lab apps use shadcn/ui's Sonner for toasts (PWA "works offline"
+// notices, save confirmations, etc.) — transient UI that has no business in
+// a documentation screenshot. Hidden via CSS (not dismissed) so it doesn't
+// matter whether a toast fires before or after this runs.
+const HIDE_TOASTS_CSS = '[data-sonner-toaster] { display: none !important; }';
+
+async function hideToasts(page) {
+  await page.addStyleTag({ content: HIDE_TOASTS_CSS }).catch(() => {});
+}
+
 async function runStep(page, target, step) {
   if (step.goto) {
     await page.goto(target.baseUrl + step.goto, { waitUntil: 'networkidle' });
+    await hideToasts(page);
   } else if (step.click) {
     await page.click(step.click);
   } else if (step.clickRole) {
@@ -70,6 +81,7 @@ async function captureTarget(browser, target) {
 
       try {
         await page.goto(target.baseUrl + shot.path, { waitUntil: 'networkidle' });
+        await hideToasts(page);
         for (const step of shot.steps ?? []) {
           await runStep(page, target, step);
         }
