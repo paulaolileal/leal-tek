@@ -28,6 +28,15 @@ Chromium is already installed via `npx playwright install chromium`
    whenever a saved session expires (capture.mjs will tell you when it's
    missing).
 
+   Works for **any** repo, not just the ones already in `targets.mjs` — pass
+   the published URL as a second argument and it saves the session under
+   that id anyway:
+   ```bash
+   npm run screenshots:login -- pokemon-world https://pokemon.lealtek.com
+   ```
+   The session sits there ready for whenever a full target (routes, pages)
+   gets added below — you don't need to wait for that to log in.
+
 2. **Capture screenshots**:
    ```bash
    npm run screenshots -- splitout   # one target

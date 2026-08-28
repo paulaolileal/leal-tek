@@ -6,6 +6,11 @@
 //
 // Usage:
 //   node scripts/screenshots/login.mjs splitout
+//   node scripts/screenshots/login.mjs pokemon-world https://pokemon.lealtek.com
+//
+// The second form works for any repo, even one with no entry in
+// targets.mjs yet — the session is saved under that id regardless, ready
+// for whenever a full target (with its pages/routes) gets added.
 
 import fs from 'node:fs';
 import path from 'node:path';
@@ -19,15 +24,34 @@ const authDir = path.join(__dirname, '.auth');
 
 async function main() {
   const id = process.argv[2];
-  const target = targets.find((t) => t.id === id);
+  const urlArg = process.argv[3];
+  let target = targets.find((t) => t.id === id);
 
-  if (!target) {
-    console.error(`Target "${id}" não encontrado. Disponíveis: ${targets.map((t) => t.id).join(', ')}`);
+  if (!id) {
+    console.error('Uso: node scripts/screenshots/login.mjs <id> [url]');
     process.exitCode = 1;
     return;
   }
-  if (!target.requiresAuth) {
-    console.error(`"${id}" não está marcado como requiresAuth em targets.mjs — não precisa de login salvo.`);
+
+  if (!target) {
+    if (!urlArg) {
+      console.error(
+        `"${id}" não está em targets.mjs ainda. Passe a URL publicada para logar mesmo assim: ` +
+          `npm run screenshots:login -- ${id} https://...`,
+      );
+      process.exitCode = 1;
+      return;
+    }
+    target = { id, name: id, baseUrl: urlArg, requiresAuth: true };
+    console.log(`"${id}" ainda não está em targets.mjs — logando ad-hoc em ${urlArg}.`);
+    console.log('A sessão fica salva; adicione um target completo (rotas etc.) quando for gerar os prints de verdade.');
+  } else if (urlArg && urlArg !== target.baseUrl) {
+    console.log(`Usando a URL informada (${urlArg}) em vez de ${target.baseUrl}, cadastrada em targets.mjs.`);
+    target = { ...target, baseUrl: urlArg };
+  }
+
+  if (target.requiresAuth === false) {
+    console.error(`"${id}" está marcado como requiresAuth: false em targets.mjs — não precisa de login salvo.`);
     process.exitCode = 1;
     return;
   }
