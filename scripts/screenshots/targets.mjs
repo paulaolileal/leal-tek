@@ -58,9 +58,16 @@ export const targets = [
       },
       { name: 'consolidar', path: '/consolidado' },
       {
+        // Enters selection mode from the roles list, picks the first two
+        // rolês, then confirms — same flow a user follows by hand.
         name: 'consolidar-resultado',
-        path: '/consolidado',
-        todo: 'depends on selecting people for the group first — no generic selector confirmed yet',
+        path: '/',
+        steps: [
+          { click: 'button[title="Consolidar"]' },
+          { click: 'li:nth-child(1) button[role="checkbox"]' },
+          { click: 'li:nth-child(2) button[role="checkbox"]' },
+          { click: '.fixed.inset-x-0 button' },
+        ],
       },
     ],
   },
@@ -101,9 +108,11 @@ export const targets = [
       { name: 'novo-produto', path: '/adicionar' },
       { name: 'ajustes', path: '/configuracoes' },
       {
+        // ProductCard links to /produto/:id — open the first card in the
+        // inventory list instead of hardcoding an id.
         name: 'item-details',
         path: '/',
-        todo: 'needs a real product id — either hardcode /produto/<id> once you have one, or add a click step for the first inventory card',
+        steps: [{ click: 'a[href^="/produto/"]' }],
       },
     ],
   },
@@ -116,9 +125,11 @@ export const targets = [
     pages: [
       { name: 'boards', path: '/' },
       {
+        // Board cards have no href (navigation is a click handler), but the
+        // full-card overlay button carries a stable aria-label.
         name: 'board-detail',
-        path: '/',
-        todo: 'needs a real board id — hardcode /board/<id> once you have one, or add a click step for the first board card',
+        path: '/boards',
+        steps: [{ click: 'button[aria-label^="Abrir "]' }],
       },
     ],
   },
@@ -155,6 +166,238 @@ export const targets = [
         ],
       },
       { name: 'configuracoes', path: '/settings' },
+    ],
+  },
+  {
+    id: 'pokemon-world',
+    name: 'Pokémon World',
+    baseUrl: 'https://pokemon.lealtek.com',
+    requiresAuth: true,
+    pages: [
+      { name: 'login', path: '/auth' },
+      { name: 'home', path: '/home' },
+      { name: 'team', path: '/team' },
+      {
+        // TeamMemberCard links to /pokemon/$id — open the first team member
+        // instead of hardcoding an owned-pokemon id.
+        name: 'pokemon-detail',
+        path: '/team',
+        steps: [{ click: 'a[href^="/pokemon/"]' }],
+      },
+      { name: 'pokedex', path: '/pokedex' },
+      { name: 'shop', path: '/shop' },
+      { name: 'center', path: '/center' },
+      { name: 'missions', path: '/missions' },
+      { name: 'pvp', path: '/pvp' },
+      { name: 'settings', path: '/settings' },
+      {
+        name: 'starter',
+        path: '/starter',
+        todo: 'only reachable for a trainer that has not picked a starter yet — redirects to /home otherwise',
+      },
+      {
+        name: 'encounter',
+        path: '/encounter',
+        todo: 'needs a pending wild encounter in game-store (set by the wild-encounter-tick cron or walking around /home) — redirects to /home otherwise',
+      },
+      {
+        name: 'capture',
+        path: '/capture',
+        todo: 'needs an active encounter in game-store — redirects to /home otherwise',
+      },
+      {
+        name: 'battle',
+        path: '/battle',
+        todo: 'needs an active battle in game-store — redirects to /home otherwise',
+      },
+    ],
+  },
+  {
+    id: 'scriptorium',
+    name: 'Scriptorium',
+    prefix: 'sc',
+    baseUrl: 'https://scriba.lealtek.com',
+    requiresAuth: true,
+    pages: [
+      { name: 'login', path: '/login' },
+      { name: 'dashboard', path: '/dashboard' },
+      {
+        // DocCard has no href (click handler on the card), so open the
+        // first card in the "Recentes" section instead of hardcoding a
+        // document id.
+        name: 'editor',
+        path: '/dashboard',
+        steps: [{ click: 'section:nth-of-type(1) .grid > div:nth-child(1)' }],
+      },
+      {
+        // The editor links to /review/$docId once opened.
+        name: 'review',
+        path: '/dashboard',
+        steps: [
+          { click: 'section:nth-of-type(1) .grid > div:nth-child(1)' },
+          { click: 'a[href^="/review/"]' },
+        ],
+      },
+      { name: 'settings', path: '/settings' },
+    ],
+  },
+  {
+    id: 'impostor',
+    name: 'Impostor',
+    baseUrl: 'https://impostor.lealtek.com',
+    requiresAuth: false,
+    // Fully offline, no account/session — screens are toggled by JS, not
+    // real routes, so every entry navigates to "/" and clicks its way there.
+    pages: [
+      { name: 'home', path: '/' },
+      { name: 'players', path: '/', steps: [{ click: '#btn-start' }] },
+      {
+        name: 'categories',
+        path: '/',
+        steps: [{ click: '#btn-start' }, { click: '#btn-settings' }],
+      },
+      {
+        name: 'reveal',
+        path: '/',
+        steps: [
+          { click: '#btn-start' },
+          { fill: { selector: '#input-player-name', text: 'Ana' } },
+          { click: '#btn-add-player' },
+          { fill: { selector: '#input-player-name', text: 'Bruno' } },
+          { click: '#btn-add-player' },
+          { fill: { selector: '#input-player-name', text: 'Carla' } },
+          { click: '#btn-add-player' },
+          { click: '#btn-start-game' },
+        ],
+      },
+      {
+        // Reveals and advances all 3 players — the last "next" click lands
+        // on the final results screen.
+        name: 'result',
+        path: '/',
+        steps: [
+          { click: '#btn-start' },
+          { fill: { selector: '#input-player-name', text: 'Ana' } },
+          { click: '#btn-add-player' },
+          { fill: { selector: '#input-player-name', text: 'Bruno' } },
+          { click: '#btn-add-player' },
+          { fill: { selector: '#input-player-name', text: 'Carla' } },
+          { click: '#btn-add-player' },
+          { click: '#btn-start-game' },
+          { click: '#btn-reveal' },
+          { waitForTimeout: 2200 },
+          { click: '#btn-next-player' },
+          { click: '#btn-reveal' },
+          { waitForTimeout: 2200 },
+          { click: '#btn-next-player' },
+          { click: '#btn-reveal' },
+          { waitForTimeout: 2200 },
+          { click: '#btn-next-player' },
+        ],
+      },
+    ],
+  },
+  {
+    id: 'stop',
+    name: 'Stop! Adedanha',
+    baseUrl: 'https://stop.lealtek.com',
+    requiresAuth: false,
+    // Fully offline, no account/session — same single-page, JS-toggled
+    // screens as Impostor.
+    pages: [
+      { name: 'home', path: '/' },
+      { name: 'setup', path: '/', steps: [{ click: '#btn-new-game' }] },
+      {
+        name: 'players',
+        path: '/',
+        steps: [{ click: '#btn-new-game' }, { click: '#btn-setup-next' }],
+      },
+      {
+        name: 'letter',
+        path: '/',
+        steps: [
+          { click: '#btn-new-game' },
+          { click: '#btn-setup-next' },
+          { fill: { selector: '#player-name-input', text: 'Ana' } },
+          { click: '#btn-start-game' },
+        ],
+      },
+      {
+        name: 'game',
+        path: '/',
+        steps: [
+          { click: '#btn-new-game' },
+          { click: '#btn-setup-next' },
+          { fill: { selector: '#player-name-input', text: 'Ana' } },
+          { click: '#btn-start-game' },
+          // Manual letter entry skips the ~1.5s spin animation the "sortear"
+          // button triggers, so the round starts immediately.
+          { fill: { selector: '#letter-manual-input', text: 'A' } },
+          { click: '#btn-start-round' },
+        ],
+      },
+      {
+        name: 'scoring',
+        path: '/',
+        steps: [
+          { click: '#btn-new-game' },
+          { click: '#btn-setup-next' },
+          { fill: { selector: '#player-name-input', text: 'Ana' } },
+          { click: '#btn-start-game' },
+          { fill: { selector: '#letter-manual-input', text: 'A' } },
+          { click: '#btn-start-round' },
+          { click: '#btn-stop' },
+          { click: '#btn-confirm-stop' },
+        ],
+      },
+      {
+        name: 'round-result',
+        path: '/',
+        steps: [
+          { click: '#btn-new-game' },
+          { click: '#btn-setup-next' },
+          { fill: { selector: '#player-name-input', text: 'Ana' } },
+          { click: '#btn-start-game' },
+          { fill: { selector: '#letter-manual-input', text: 'A' } },
+          { click: '#btn-start-round' },
+          { click: '#btn-stop' },
+          { click: '#btn-confirm-stop' },
+          { click: '#btn-confirm-scoring' },
+        ],
+      },
+      {
+        // Setting rounds to 3 (the lowest fixed preset) and playing all of
+        // them is the shortest deterministic path to the final screen —
+        // #rr-actions renders "Próxima Rodada" for rounds 1-2 and "Ver
+        // Resultado Final" for round 3, same selector either way.
+        name: 'final',
+        path: '/',
+        steps: [
+          { click: '#btn-new-game' },
+          { click: 'button[data-rounds="3"]' },
+          { click: '#btn-setup-next' },
+          { fill: { selector: '#player-name-input', text: 'Ana' } },
+          { click: '#btn-start-game' },
+          { fill: { selector: '#letter-manual-input', text: 'A' } },
+          { click: '#btn-start-round' },
+          { click: '#btn-stop' },
+          { click: '#btn-confirm-stop' },
+          { click: '#btn-confirm-scoring' },
+          { click: '#rr-actions button' },
+          { fill: { selector: '#letter-manual-input', text: 'B' } },
+          { click: '#btn-start-round' },
+          { click: '#btn-stop' },
+          { click: '#btn-confirm-stop' },
+          { click: '#btn-confirm-scoring' },
+          { click: '#rr-actions button' },
+          { fill: { selector: '#letter-manual-input', text: 'C' } },
+          { click: '#btn-start-round' },
+          { click: '#btn-stop' },
+          { click: '#btn-confirm-stop' },
+          { click: '#btn-confirm-scoring' },
+          { click: '#rr-actions button' },
+        ],
+      },
     ],
   },
 ];

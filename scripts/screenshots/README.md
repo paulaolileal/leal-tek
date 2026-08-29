@@ -68,6 +68,11 @@ runs optional `steps` (click/wait), then screenshots at every viewport in
 `viewports.mjs`. See the comments at the top of `targets.mjs` for the full
 steps vocabulary.
 
+Omit `requiresAuth` (or set it to `false`) for apps with no login/session —
+e.g. Impostor and Stop! Adedanha are fully offline, single-page games where
+every "route" is really a JS-toggled screen reached by clicking through the
+real user flow from `/`, not a URL.
+
 Some screens need a real record id (a specific rolê, board, product) that
 only exists in your own account data — those are left as `todo` entries so
 the tool doesn't guess a wrong selector. Fill in a hardcoded `path` (e.g.
