@@ -68,6 +68,33 @@ runs optional `steps` (click/wait), then screenshots at every viewport in
 `viewports.mjs`. See the comments at the top of `targets.mjs` for the full
 steps vocabulary.
 
+### Scrolling GIFs for long pages
+
+A page too tall for a single viewport-height screenshot to show its content
+can capture a scrolling GIF instead — add `gif: true` to that `pages` entry:
+
+```js
+{ name: 'dashboard', path: '/dashboard', gif: true }
+```
+
+This records the page (via Playwright's video capture) while it's
+smooth-scrolled from top to bottom, then converts it to an optimized GIF
+with ffmpeg (`gif.mjs`, using `ffmpeg-static` — no system ffmpeg install
+needed). Output follows the same naming as screenshots, just
+`<prefix>-<name>-<viewport>.gif` instead of `.png`.
+
+Defaults (`GIF_DEFAULTS` in `gif.mjs`) are tuned to keep file size down —
+640px wide, 6fps, 96-color palette, ~1-2MB for a typical page. Override per
+shot when a screen needs more fidelity:
+
+```js
+{ name: 'dashboard', path: '/dashboard', gif: { width: 960, fps: 10 } }
+```
+
+Add the resulting `.gif` path to the lab's `screenshots` array in
+`src/data/*.ts` same as any `.png` — the screenshot grids just render
+whatever's in that array as an `<img>`, GIF included.
+
 Omit `requiresAuth` (or set it to `false`) for apps with no login/session —
 e.g. Impostor and Stop! Adedanha are fully offline, single-page games where
 every "route" is really a JS-toggled screen reached by clicking through the

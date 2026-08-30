@@ -10,7 +10,7 @@
 // `requiresAuth: true` means capture.mjs needs a saved session first:
 //   npm run screenshots:login -- <id>
 //
-// Steps vocabulary (see runStep in capture.mjs):
+// Steps vocabulary (see runStep in pageSteps.mjs):
 //   { goto: '/path' }                          navigate (relative to baseUrl)
 //   { click: 'css selector' }                  page.click()
 //   { clickRole: { role: 'tab', name: 'X' } }  page.getByRole(role, { name }).click()
@@ -18,6 +18,13 @@
 //   { press: { selector: 'css selector', key: 'Enter' } }  page.press() — e.g. submit a search
 //   { waitForSelector: 'css selector' }
 //   { waitForTimeout: ms }
+//
+// A `pages` entry with `gif: true` records a scrolling GIF instead of a
+// static screenshot (top to bottom, smooth-scrolled) — output goes to the
+// same <prefix>-<name>-<viewport>.gif naming, via gif.mjs. Use it for pages
+// long enough that a single viewport-tall screenshot doesn't show the
+// content. `gif: { width, fps, maxColors, scrollPauseMs, endPauseMs }`
+// overrides gif.mjs's defaults (tuned for a small file size) per shot.
 //
 // Search screens usually need a `fill` (+ `press: { key: 'Enter' }` if the
 // results only load after submitting, not just on keystroke) so the print

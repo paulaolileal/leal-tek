@@ -21,41 +21,12 @@ import { chromium } from 'playwright';
 import { targets } from './targets.mjs';
 import { VIEWPORTS } from './viewports.mjs';
 import { loadKnownUrls, rememberUrl } from './knownUrls.mjs';
+import { runStep, hideToasts } from './pageSteps.mjs';
+import { captureGifShot } from './gif.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const authDir = path.join(__dirname, '.auth');
 const publicImagesDir = path.join(__dirname, '..', '..', 'public', 'images');
-
-// All the lab apps use shadcn/ui's Sonner for toasts (PWA "works offline"
-// notices, save confirmations, etc.) — transient UI that has no business in
-// a documentation screenshot. Hidden via CSS (not dismissed) so it doesn't
-// matter whether a toast fires before or after this runs.
-const HIDE_TOASTS_CSS = '[data-sonner-toaster] { display: none !important; }';
-
-async function hideToasts(page) {
-  await page.addStyleTag({ content: HIDE_TOASTS_CSS }).catch(() => {});
-}
-
-async function runStep(page, target, step) {
-  if (step.goto) {
-    await page.goto(target.baseUrl + step.goto, { waitUntil: 'networkidle' });
-    await hideToasts(page);
-  } else if (step.click) {
-    await page.click(step.click);
-  } else if (step.clickRole) {
-    await page.getByRole(step.clickRole.role, { name: step.clickRole.name }).click();
-  } else if (step.fill) {
-    await page.fill(step.fill.selector, step.fill.text);
-  } else if (step.press) {
-    await page.press(step.press.selector, step.press.key);
-  } else if (step.waitForSelector) {
-    await page.waitForSelector(step.waitForSelector);
-  } else if (step.waitForTimeout) {
-    await page.waitForTimeout(step.waitForTimeout);
-  } else {
-    throw new Error(`Unknown step: ${JSON.stringify(step)}`);
-  }
-}
 
 async function captureTarget(browser, target) {
   console.log(`\n=== ${target.name} (${target.id}) ===`);
@@ -89,6 +60,17 @@ async function captureTarget(browser, target) {
       }
 
       try {
+        if (shot.gif) {
+          // Scrolling GIFs need their own recordVideo-enabled context (that
+          // option can't be added to one already open), so this delegates
+          // the whole navigate→steps→scroll→convert flow to gif.mjs instead
+          // of reusing the shared `page` below.
+          const fileName = `${target.prefix ?? target.id}-${shot.name}-${viewportKey}.gif`;
+          await captureGifShot({ browser, target, shot, viewport, storageState, outDir, fileName });
+          console.log(`  ok: ${fileName}`);
+          continue;
+        }
+
         await page.goto(target.baseUrl + shot.path, { waitUntil: 'networkidle' });
         await hideToasts(page);
         for (const step of shot.steps ?? []) {

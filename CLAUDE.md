@@ -142,7 +142,7 @@ Conteúdo markdown aqui...
 
 ## Screenshot Tool
 
-`scripts/screenshots/` automatiza a captura de prints (desktop + mobile) dos labs publicados via Playwright, salvando direto em `public/images/<id>/` na convenção `<prefix>-<name>-<viewport>.png`. Apps com login usam sessão salva (`npm run screenshots:login -- <id>`, uma vez), reaproveitada nas capturas seguintes. Config dos alvos (URL, rotas, passos de navegação) em `scripts/screenshots/targets.mjs`. Detalhes completos em `scripts/screenshots/README.md`.
+`scripts/screenshots/` automatiza a captura de prints (desktop + mobile) dos labs publicados via Playwright, salvando direto em `public/images/<id>/` na convenção `<prefix>-<name>-<viewport>.png`. Apps com login usam sessão salva (`npm run screenshots:login -- <id>`, uma vez), reaproveitada nas capturas seguintes. Config dos alvos (URL, rotas, passos de navegação) em `scripts/screenshots/targets.mjs`. Páginas longas podem gerar um GIF com scroll no lugar do print estático (`gif: true` na entrada de `pages`, via `gif.mjs` + `ffmpeg-static`) — mesma convenção de nome, extensão `.gif`. Detalhes completos em `scripts/screenshots/README.md`.
 
 ## Deploy (DigitalOcean)
 - Build command: `npm run build`
