@@ -23,8 +23,9 @@
 // static screenshot (top to bottom, smooth-scrolled) — output goes to the
 // same <prefix>-<name>-<viewport>.gif naming, via gif.mjs. Use it for pages
 // long enough that a single viewport-tall screenshot doesn't show the
-// content. `gif: { width, fps, maxColors, scrollPauseMs, endPauseMs }`
-// overrides gif.mjs's defaults (tuned for a small file size) per shot.
+// content. `gif: { width, fps, maxColors, scrollFraction, scrollPauseMs,
+// startPauseMs, endPauseMs }` overrides gif.mjs's defaults (tuned for a
+// slow, readable scroll) per shot.
 //
 // Search screens usually need a `fill` (+ `press: { key: 'Enter' }` if the
 // results only load after submitting, not just on keystroke) so the print

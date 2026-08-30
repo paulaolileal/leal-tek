@@ -23,15 +23,18 @@ const execFileAsync = promisify(execFile);
 
 const GIF_DEFAULTS = {
   fps: 6,
-  scrollFraction: 0.85, // how much of the viewport height to scroll per step
-  scrollPauseMs: 350, // time to let each scroll step + lazy-loaded content settle
-  endPauseMs: 700, // pause on the final scroll position before the GIF ends
+  scrollFraction: 0.5, // how much of the viewport height to scroll per step — smaller = more, gentler steps
+  scrollPauseMs: 900, // dwell time on each scroll step so its content is actually readable, not a blur
+  startPauseMs: 700, // dwell time on the very first frame (top of page) before scrolling starts
+  endPauseMs: 900, // dwell time on the final scroll position before the GIF ends
   // Kept well below the desktop/mobile viewport widths on purpose — an
   // uncapped GIF of a full desktop scroll easily lands 5-10MB+ (tested),
-  // which is too heavy for a site asset. 640px + 96 colors keeps a ~7-8s
-  // scroll under ~2MB while staying readable at the thumbnail sizes the
-  // screenshot grids actually render these at. Override per-shot for a
-  // screen that needs more fidelity (e.g. `gif: { width: 960 }`).
+  // which is too heavy for a site asset. 640px + 96 colors keeps a typical
+  // scroll's file size reasonable while staying readable at the thumbnail
+  // sizes the screenshot grids actually render these at. The slower pacing
+  // above trades a bit more file size for a GIF people can actually read —
+  // if a specific shot ends up too heavy, override `fps` or `maxColors`
+  // down per-shot rather than speeding the scroll back up.
   width: 640,
   maxColors: 96,
 };
@@ -126,6 +129,7 @@ export async function captureGifShot({ browser, target, shot, viewport, storageS
     // when the video's own t=0 actually was.
     const settledAt = Date.now();
 
+    await page.waitForTimeout(opts.startPauseMs);
     await scrollToBottom(page, viewport, opts);
     await page.waitForTimeout(opts.endPauseMs);
 

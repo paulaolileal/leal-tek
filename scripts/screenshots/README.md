@@ -83,9 +83,10 @@ with ffmpeg (`gif.mjs`, using `ffmpeg-static` — no system ffmpeg install
 needed). Output follows the same naming as screenshots, just
 `<prefix>-<name>-<viewport>.gif` instead of `.png`.
 
-Defaults (`GIF_DEFAULTS` in `gif.mjs`) are tuned to keep file size down —
-640px wide, 6fps, 96-color palette, ~1-2MB for a typical page. Override per
-shot when a screen needs more fidelity:
+Defaults (`GIF_DEFAULTS` in `gif.mjs`) are tuned for readability first (slow,
+deliberate scroll with a dwell pause at the top, each step and the end) and
+file size second — 640px wide, 6fps, 96-color palette. Override per shot when
+a screen needs more fidelity, or a faster/slower pace:
 
 ```js
 { name: 'dashboard', path: '/dashboard', gif: { width: 960, fps: 10 } }
