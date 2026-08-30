@@ -35,6 +35,9 @@ export function getTechIconClass(tech: string): string | null {
     'google sheets api': 'devicon-google-plain',
     'recharts': 'devicon-react-original',
     'tanstack start': 'devicon-react-original',
+    'tanstack router': 'devicon-react-original',
+    'tanstack query': 'devicon-react-original',
+    'supabase': 'devicon-supabase-plain',
     'excalidraw': 'devicon-javascript-plain',
   };
   return map[tech.toLowerCase().trim()] ?? null;

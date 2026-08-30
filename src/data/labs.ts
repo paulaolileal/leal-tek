@@ -42,8 +42,21 @@ export const labProjects: LabProject[] = [
     tagline: 'Media tracking with timestamp-based async discussions',
     description:
       'Multi-platform tracker for movies, series, anime, and games. Unique twist: timestamp-anchored comments that sync to specific moments of playback, plus emoji reactions visible as timeline markers and weekly scheduling.',
-    status: 'wip',
-    techStack: ['React 19', 'TanStack Start', '.NET 10', 'Myth Ecosystem', 'TMDB', 'IGDB', 'Trakt'],
+    status: 'active',
+    logo: '/images/syncr/sy-logo.png',
+    href: '/labs/syncr',
+    techStack: ['React 19', 'TanStack Router', 'Hono', 'Supabase', 'TMDB', 'TVDB', 'IGDB'],
+    screenshots: [
+      '/images/syncr/sy-home-desktop.png',
+      '/images/syncr/sy-busca-desktop.png',
+      '/images/syncr/sy-watchlist-desktop.png',
+      '/images/syncr/sy-crates-desktop.png',
+      '/images/syncr/sy-planner-desktop.png',
+      '/images/syncr/sy-configuracoes-desktop.png',
+      '/images/syncr/sy-home-mobile.png',
+    ],
+    demoUrl: 'https://syncr.lealtek.com',
+    githubUrl: 'https://github.com/paulaolileal/syncr',
   },
   {
     id: 'buddy',
