@@ -150,8 +150,8 @@ export const targets = [
     pages: [
       { name: 'home', path: '/', gif: true },
       { name: 'crates', path: '/crates' },
-      { name: 'watchlist', path: '/crates/watchlist' },
-      { name: 'planner', path: '/planner' },
+      { name: 'watchlist', path: '/crates/watchlist', gif: true },
+      { name: 'planner', path: '/planner', gif: true },
       {
         // Results only load after the search form is submitted (it's driven
         // by a `?q=` URL param), so fill + Enter, then wait for the fetch.
@@ -162,7 +162,7 @@ export const targets = [
           {
             fill: {
               selector: 'input[placeholder="Buscar filmes, séries, jogos..."]',
-              text: 'Interestelar',
+              text: 'Pokemon',
             },
           },
           {
@@ -174,7 +174,7 @@ export const targets = [
           { waitForTimeout: 1200 },
         ],
       },
-      { name: 'configuracoes', path: '/settings' },
+      { name: 'configuracoes', path: '/settings', gif: true },
     ],
   },
   {
