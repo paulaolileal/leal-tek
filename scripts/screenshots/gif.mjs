@@ -54,7 +54,23 @@ async function scrollToBottom(page, viewport, { scrollFraction, scrollPauseMs })
   }
 }
 
-async function convertVideoToGif(videoPath, gifPath, { fps, width, maxColors }) {
+// ffmpeg-static ships ffmpeg but not ffprobe, so duration is read by parsing
+// ffmpeg's own stderr banner (it always prints "Duration: HH:MM:SS.cc" for
+// any input) rather than pulling in a second binary. `-f null -` decodes
+// the whole stream and exits 0, but a bad input would exit non-zero — the
+// banner shows up on stderr either way, so both outcomes are parsed the
+// same way.
+async function getVideoDurationSeconds(videoPath) {
+  const result = await execFileAsync(ffmpegPath, ['-i', videoPath, '-f', 'null', '-']).catch((err) => err);
+  const match = /Duration:\s*(\d+):(\d+):(\d+(?:\.\d+)?)/.exec(result.stderr ?? '');
+  if (!match) {
+    throw new Error(`Could not read duration from ffmpeg output for ${videoPath}`);
+  }
+  const [, h, m, s] = match;
+  return Number(h) * 3600 + Number(m) * 60 + Number(s);
+}
+
+async function convertVideoToGif(videoPath, gifPath, { fps, width, maxColors, trimSeconds }) {
   const scaleFilter = width ? `scale=${width}:-1:flags=lanczos,` : '';
   // Two-pass palette (generate from the actual frames, then reuse it) keeps
   // GIF size/banding far better than ffmpeg's default fixed palette.
@@ -62,7 +78,22 @@ async function convertVideoToGif(videoPath, gifPath, { fps, width, maxColors }) 
     `fps=${fps},${scaleFilter}split[s0][s1];` +
     `[s0]palettegen=stats_mode=diff:max_colors=${maxColors}[p];` +
     `[s1][p]paletteuse=dither=bayer`;
-  await execFileAsync(ffmpegPath, ['-y', '-i', videoPath, '-vf', filters, '-loop', '0', gifPath]);
+  // -ss *after* -i does an accurate (decode-and-drop) seek rather than a
+  // fast keyframe-snap one — worth the extra cost on these few-second clips
+  // so the cut lands exactly where the caller measured "settled", instead
+  // of rounding to whatever keyframe VP8 happened to place nearby.
+  await execFileAsync(ffmpegPath, [
+    '-y',
+    '-i',
+    videoPath,
+    '-ss',
+    String(trimSeconds),
+    '-vf',
+    filters,
+    '-loop',
+    '0',
+    gifPath,
+  ]);
 }
 
 export async function captureGifShot({ browser, target, shot, viewport, storageState, outDir, fileName }) {
@@ -72,7 +103,6 @@ export async function captureGifShot({ browser, target, shot, viewport, storageS
   const context = await browser.newContext({ viewport, storageState, recordVideo: { dir: videoDir, size: viewport } });
   const page = await context.newPage();
 
-  let videoPath;
   try {
     await page.goto(target.baseUrl + shot.path, { waitUntil: 'networkidle' });
     await hideToasts(page);
@@ -84,20 +114,37 @@ export async function captureGifShot({ browser, target, shot, viewport, storageS
     }
     await page.waitForTimeout(shot.settleMs ?? 400);
 
+    // Playwright's video starts recording when the page is created, so the
+    // raw clip opens on the blank/loading tab, and its internal clock isn't
+    // reliably anchored to this process's Date.now() from that early a
+    // point — a trim computed from the *start* (elapsed-since-page-created)
+    // measured up to ~1s off in practice. Anchoring from the *end* instead
+    // sidesteps that: `postSettleSeconds` is measured entirely within this
+    // process's clock (settle → context.close()), and the real video
+    // duration comes from the file itself, so subtracting one from the
+    // other lands the cut exactly where "settled" happened regardless of
+    // when the video's own t=0 actually was.
+    const settledAt = Date.now();
+
     await scrollToBottom(page, viewport, opts);
     await page.waitForTimeout(opts.endPauseMs);
 
     const video = page.video();
     await context.close(); // finalizes the video file
-    videoPath = await video.path();
+    const postSettleSeconds = (Date.now() - settledAt) / 1000;
+    const videoPath = await video.path();
+
+    const durationSeconds = await getVideoDurationSeconds(videoPath);
+    const trimSeconds = Math.max(0, durationSeconds - postSettleSeconds - 0.1);
+
+    try {
+      await convertVideoToGif(videoPath, path.join(outDir, fileName), { ...opts, trimSeconds });
+    } finally {
+      fs.rmSync(videoDir, { recursive: true, force: true });
+    }
   } catch (err) {
     await context.close().catch(() => {});
-    throw err;
-  }
-
-  try {
-    await convertVideoToGif(videoPath, path.join(outDir, fileName), opts);
-  } finally {
     fs.rmSync(videoDir, { recursive: true, force: true });
+    throw err;
   }
 }

@@ -147,7 +147,7 @@ export const targets = [
     baseUrl: 'https://syncr.lealtek.com',
     requiresAuth: true,
     pages: [
-      { name: 'home', path: '/' },
+      { name: 'home', path: '/', gif: true },
       { name: 'crates', path: '/crates' },
       { name: 'watchlist', path: '/crates/watchlist' },
       { name: 'planner', path: '/planner' },
@@ -156,6 +156,7 @@ export const targets = [
         // by a `?q=` URL param), so fill + Enter, then wait for the fetch.
         name: 'busca',
         path: '/search',
+        gif: true,
         steps: [
           {
             fill: {
@@ -191,8 +192,8 @@ export const targets = [
         path: '/team',
         steps: [{ click: 'a[href^="/pokemon/"]' }],
       },
-      { name: 'pokedex', path: '/pokedex' },
-      { name: 'shop', path: '/shop' },
+      { name: 'pokedex', path: '/pokedex', gif: true },
+      { name: 'shop', path: '/shop', gif: true },
       { name: 'center', path: '/center' },
       { name: 'missions', path: '/missions' },
       { name: 'pvp', path: '/pvp' },
@@ -227,7 +228,7 @@ export const targets = [
     requiresAuth: true,
     pages: [
       { name: 'login', path: '/login' },
-      { name: 'dashboard', path: '/dashboard' },
+      { name: 'dashboard', path: '/dashboard', gif: true },
       {
         // DocCard has no href (click handler on the card), so open the
         // first card in the "Recentes" section instead of hardcoding a
@@ -261,6 +262,7 @@ export const targets = [
       {
         name: 'categories',
         path: '/',
+        gif: true,
         steps: [{ click: '#btn-start' }, { click: '#btn-settings' }],
       },
       {
