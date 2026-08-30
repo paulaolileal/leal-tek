@@ -449,8 +449,8 @@ export const translations = {
       mobileLabel: 'No Celular',
       mobileHeading: 'A mesma experiência, no bolso',
       mobileScreenshots: [
-        { src: '/images/syncr/sy-home-mobile.png', caption: 'Início com trending e continuar assistindo' },
-        { src: '/images/syncr/sy-busca-mobile.png', caption: 'Busca multiplataforma' },
+        { src: '/images/syncr/sy-home-mobile.gif', caption: 'Início com trending e continuar assistindo' },
+        { src: '/images/syncr/sy-busca-mobile.gif', caption: 'Busca multiplataforma' },
         { src: '/images/syncr/sy-watchlist-mobile.png', caption: 'Watchlist' },
         { src: '/images/syncr/sy-crates-mobile.png', caption: 'Crates' },
         { src: '/images/syncr/sy-planner-mobile.png', caption: 'Planner semanal' },
@@ -1297,8 +1297,8 @@ export const translations = {
       mobileLabel: 'On Mobile',
       mobileHeading: 'The same experience, in your pocket',
       mobileScreenshots: [
-        { src: '/images/syncr/sy-home-mobile.png', caption: 'Home with trending and continue watching' },
-        { src: '/images/syncr/sy-busca-mobile.png', caption: 'Cross-platform search' },
+        { src: '/images/syncr/sy-home-mobile.gif', caption: 'Home with trending and continue watching' },
+        { src: '/images/syncr/sy-busca-mobile.gif', caption: 'Cross-platform search' },
         { src: '/images/syncr/sy-watchlist-mobile.png', caption: 'Watchlist' },
         { src: '/images/syncr/sy-crates-mobile.png', caption: 'Crates' },
         { src: '/images/syncr/sy-planner-mobile.png', caption: 'Weekly planner' },
