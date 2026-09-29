@@ -1,5 +1,5 @@
 ---
-import { getTechIconClass } from '../../utils/techIcons';
+import { getTechIconClass, getTechIconImage } from '../../utils/techIcons';
 
 interface Props {
   tech: string;
@@ -7,10 +7,19 @@ interface Props {
 
 const { tech } = Astro.props;
 const iconClass = getTechIconClass(tech);
+const iconImage = iconClass ? null : getTechIconImage(tech);
 ---
 
 <span class="tech-badge">
   {iconClass && <i class={`${iconClass} colored`} aria-hidden="true"></i>}
+  {iconImage && (
+    <img
+      src={iconImage.src}
+      alt=""
+      class:list={['tech-icon-img', { 'tech-icon-invert': iconImage.invertOnDark }]}
+      loading="lazy"
+    />
+  )}
   {tech}
 </span>
 
@@ -37,5 +46,23 @@ const iconClass = getTechIconClass(tech);
     display: inline-block;
     vertical-align: middle;
     line-height: 1;
+  }
+
+  .tech-icon-img {
+    width: 1rem;
+    height: 1rem;
+    object-fit: contain;
+    border-radius: 2px;
+    display: inline-block;
+    vertical-align: middle;
+  }
+
+  /* Monochrome black icons default to inverted (visible on the dark theme); the light theme uses them as drawn. */
+  .tech-icon-invert {
+    filter: invert(1);
+  }
+
+  :global([data-theme='light']) .tech-icon-invert {
+    filter: none;
   }
 </style>
