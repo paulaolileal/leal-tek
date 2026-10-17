@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 # LealTEK Web — CLAUDE.md
 
-Site estático portfolio/empresa da Paula Leal. Deploy em `lealtek.com` via DigitalOcean App Platform.
+Site estático portfolio/empresa da Paula Leal. Deploy em `lealtek.com` via Coolify (self-hosted, VPS Hostinger) — migrado do DigitalOcean App Platform em 2026-10-17.
 
 ## Commands
 ```bash
@@ -144,8 +144,9 @@ Conteúdo markdown aqui...
 
 `scripts/screenshots/` automatiza a captura de prints (desktop + mobile) dos labs publicados via Playwright, salvando direto em `public/images/<id>/` na convenção `<prefix>-<name>-<viewport>.png`. Apps com login usam sessão salva (`npm run screenshots:login -- <id>`, uma vez), reaproveitada nas capturas seguintes. Config dos alvos (URL, rotas, passos de navegação) em `scripts/screenshots/targets.mjs`. Páginas longas podem gerar um GIF com scroll no lugar do print estático (`gif: true` na entrada de `pages`, via `gif.mjs` + `ffmpeg-static`) — mesma convenção de nome, extensão `.gif`. Detalhes completos em `scripts/screenshots/README.md`.
 
-## Deploy (DigitalOcean)
-- Build command: `npm run build`
-- Output dir: `dist`
-- Node version: 20+
-- Domínio: `lealtek.com`
+## Deploy (Coolify)
+- Build pack: Railpack (autodetecta, `npm run build`, serve `dist/` estático via Caddy)
+- Publish directory: `/dist`, porta exposta `80`
+- Domínios: `lealtek.com` (apex, precisa de A record próprio no Cloudflare — o wildcard `*.lealtek.com` não cobre a zona bare) e `www.lealtek.com` (redirect non-www → apex), ambos no mesmo app Coolify
+- Certificado Let's Encrypt real emitido para os dois
+- Histórico completo da migração: `docs/plano-migracao-vercel-restantes.md` no repo `vps`
