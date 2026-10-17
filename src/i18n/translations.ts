@@ -467,11 +467,11 @@ export const translations = {
         { title: 'Descoberta e Busca', description: 'Busca e trending unificados entre TMDB (filmes/séries), TVDB (séries) e IGDB (jogos), com trailers, elenco e próximos lançamentos.' },
       ],
       archLabel: 'Arquitetura',
-      archHeading: 'SPA React consumindo uma API serverless',
-      archDesc: 'Frontend e backend são repositórios independentes, comunicando-se só por HTTP. A API roda como Edge Functions na Vercel e delega persistência, autenticação e realtime ao Supabase — sem servidor próprio para manter no ar.',
+      archHeading: 'SPA React consumindo uma API self-hosted',
+      archDesc: 'Frontend e backend são repositórios independentes, comunicando-se só por HTTP. A API roda como um processo Node self-hosted (Coolify, VPS própria) e delega persistência, autenticação e realtime a um Supabase também self-hosted.',
       archLayers: [
         { name: 'Web (React 19 + Vite)', description: 'SPA com TanStack Router e TanStack Query, autenticada via JWT do Supabase Auth. Supabase Realtime substitui um servidor de WebSocket próprio para comentários e reações ao vivo.' },
-        { name: 'API (Hono)', description: 'Backend TypeScript deployado como Vercel Edge Functions. Concentra a identidade própria de mídia do Syncr (mediaId), cruzando tmdbId/tvdbId/igdbId entre os provedores externos.' },
+        { name: 'API (Hono)', description: 'Backend TypeScript deployado no Coolify (self-hosted) como processo Node. Concentra a identidade própria de mídia do Syncr (mediaId), cruzando tmdbId/tvdbId/igdbId entre os provedores externos.' },
         { name: 'Supabase', description: 'Postgres com Row Level Security por tabela, Auth (e-mail/senha + Google OAuth) e Realtime para comentários e reações — autorização e persistência delegadas, não reimplementadas.' },
         { name: 'Integrações Externas', description: 'TMDB e TVDB para metadados de filmes/séries, IGDB para jogos (OAuth via Twitch), com respostas e tokens cacheados no Upstash Redis.' },
       ],
@@ -591,7 +591,7 @@ export const translations = {
     footer: {
       tagline: 'Transformando ideias em realidade —\nsoftware, sistemas e open-source.',
       builtWith: 'Construído com',
-      deployedOn: '· Hospedado na DigitalOcean',
+      deployedOn: '· Hospedado em VPS própria (Coolify)',
     },
 
     components: {
@@ -1315,11 +1315,11 @@ export const translations = {
         { title: 'Discovery and Search', description: 'Unified search and trending across TMDB (movies/series), TVDB (series), and IGDB (games), with trailers, cast, and upcoming releases.' },
       ],
       archLabel: 'Architecture',
-      archHeading: 'React SPA consuming a serverless API',
-      archDesc: 'Frontend and backend are independent repositories, communicating only over HTTP. The API runs as Vercel Edge Functions and delegates persistence, auth, and realtime to Supabase — no own server to keep running.',
+      archHeading: 'React SPA consuming a self-hosted API',
+      archDesc: 'Frontend and backend are independent repositories, communicating only over HTTP. The API runs as a self-hosted Node process (Coolify, own VPS) and delegates persistence, auth, and realtime to a self-hosted Supabase.',
       archLayers: [
         { name: 'Web (React 19 + Vite)', description: 'SPA with TanStack Router and TanStack Query, authenticated via Supabase Auth JWT. Supabase Realtime replaces a custom WebSocket server for live comments and reactions.' },
-        { name: 'API (Hono)', description: 'TypeScript backend deployed as Vercel Edge Functions. Owns Syncr\'s own media identity (mediaId), cross-referencing tmdbId/tvdbId/igdbId across external providers.' },
+        { name: 'API (Hono)', description: 'TypeScript backend deployed on Coolify (self-hosted) as a Node process. Owns Syncr\'s own media identity (mediaId), cross-referencing tmdbId/tvdbId/igdbId across external providers.' },
         { name: 'Supabase', description: 'Postgres with per-table Row Level Security, Auth (email/password + Google OAuth), and Realtime for comments and reactions — authorization and persistence delegated, not reimplemented.' },
         { name: 'External Integrations', description: 'TMDB and TVDB for movie/series metadata, IGDB for games (Twitch OAuth), with responses and tokens cached in Upstash Redis.' },
       ],
@@ -1439,7 +1439,7 @@ export const translations = {
     footer: {
       tagline: 'Engineering ideas into reality —\nsoftware, systems, and open-source.',
       builtWith: 'Built with',
-      deployedOn: '· Deployed on DigitalOcean',
+      deployedOn: '· Self-hosted on a VPS (Coolify)',
     },
 
     components: {
