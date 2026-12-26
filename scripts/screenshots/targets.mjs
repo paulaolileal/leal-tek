@@ -236,12 +236,14 @@ export const targets = [
         // document id.
         name: 'editor',
         path: '/dashboard',
+        gif: true,
         steps: [{ click: 'section:nth-of-type(1) .grid > div:nth-child(1)' }],
       },
       {
         // The editor links to /review/$docId once opened.
         name: 'review',
         path: '/dashboard',
+        gif: true,
         steps: [
           { click: 'section:nth-of-type(1) .grid > div:nth-child(1)' },
           { click: 'a[href^="/review/"]' },

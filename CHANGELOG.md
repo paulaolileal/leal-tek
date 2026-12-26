@@ -6,6 +6,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Added
+
+- Scriptorium screenshots and animated captures for the lab page, and a `DESIGN.md` index of UI decisions.
+
+### Removed
+
+- Unused `public/favicon.svg` (the layout references `favicon.png`).
+
 ### Fixed
 - Corrected stale hosting claims left over from recent infra migrations: `CLAUDE.md`'s "Deploy" section said DigitalOcean App Platform, but this site itself moved to Coolify (self-hosted VPS) on 2026-10-17 — updated, including the footer's `deployedOn` text (`src/i18n/translations.ts`, both locales) which publicly said "Hospedado na DigitalOcean"/"Deployed on DigitalOcean". The Syncr lab page (`SyncrContent.astro`'s tech stack, `translations.ts`'s architecture copy in both locales) still described Syncr's API as "Vercel Edge Functions"/"serverless", but it moved to Coolify (self-hosted Node process) on 2026-10-15 — updated to match.
 
