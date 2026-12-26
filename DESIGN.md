@@ -1,0 +1,11 @@
+# DESIGN.md
+
+Índice de decisões de UI/UX e frontend do LealTEK Web. Entradas curtas; detalhe aprofundado vai em `docs/ai-knowledges/` quando necessário.
+
+## Motion stack: Astro View Transitions + GSAP/ScrollTrigger
+
+Decidido no estudo de redesign visual (2026-11-26, Agent Board card `c73cf1b4-c1a9-4c4c-80f4-1bb598b0b01a`, pacote "Redesign visual + motion"). `<ClientRouter />` nativo do Astro para transições entre páginas; GSAP + ScrollTrigger (gratuito) para storytelling de scroll e timelines do hero, carregado só nas páginas que o usam — não entra no bundle global. Não usar Framer Motion/React para isso (manteria a stack Astro + vanilla). Toda animação nova deve respeitar `prefers-reduced-motion: reduce`.
+
+## Identidade visual: dark/gold, Barlow Condensed + Mulish
+
+Paleta e tipografia já em uso em `src/styles/global.css` (gold `#C8973A`/`#E0B05A`, dark `#0C0D0F`/`#111316`, display Barlow Condensed, body Mulish, mono JetBrains Mono). O redesign visual/motion em andamento aprofunda essa identidade (grain texture, gradiente mesh dourado, microinterações) em vez de substituí-la.
