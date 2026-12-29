@@ -14,6 +14,9 @@ Implementado em 2026-12-29. Grids de cards revelam em sequência (`data-stagger`
 ## Hero da home: uma única timeline, sem reveals isolados
 
 `heroIntro.ts` orquestra headline (por palavra, com máscara, via `SplitText`), textos, CTAs, stats e cards; os loops de flutuação começam quando a entrada termina. Todo movimento do hero é do GSAP (nada de `@keyframes` disputando `transform`); sob reduced-motion o hero é totalmente estático.
+## Polish visual: grain, gradiente mesh e hover magnético
+
+Grain é um SVG `feTurbulence` inline (`--grain-image`) no fundo do `body`, só no tema dark, atrás de todo o conteúdo (não afeta o contraste do texto). Gradiente mesh dourado é a utility estática `.hero-mesh`, com intensidade por tema. Hover magnético é o atributo `data-magnetic` + `src/scripts/magneticHover.ts`: vanilla, porque vale em todas as páginas e o GSAP não entra no bundle global.
 
 ## Identidade visual: dark/gold, Barlow Condensed + Mulish
 

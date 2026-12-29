@@ -21,13 +21,15 @@ const {
   disabled,
 } = Astro.props;
 
-const Tag = href ? 'a' : 'button';
+// Only the call-to-action variants are magnetic; `ghost` stays still.
+const magnetic = variant !== 'ghost' || undefined;
 ---
 
 {href ? (
   <a
     href={href}
     target={target}
+    data-magnetic={magnetic}
     rel={rel}
     class:list={['btn', `btn-${variant}`, `btn-${size}`, className]}
   >
@@ -37,6 +39,7 @@ const Tag = href ? 'a' : 'button';
   <button
     type={type}
     disabled={disabled}
+    data-magnetic={magnetic}
     class:list={['btn', `btn-${variant}`, `btn-${size}`, className]}
   >
     <slot />

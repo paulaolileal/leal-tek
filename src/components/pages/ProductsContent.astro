@@ -29,7 +29,7 @@ const base = locale === 'en' ? '/en' : '';
     <div class="container">
       <div class="products-grid" data-stagger>
         {products.map((product, i) => (
-          <article class="product-card">
+          <article class="product-card" data-magnetic>
             <div class="card-top">
               <div class="card-header-row">
                 {product.logo && (
@@ -96,7 +96,7 @@ const base = locale === 'en' ? '/en' : '';
     background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-lg);
     padding: var(--space-2xl); display: flex; flex-direction: column; gap: var(--space-xl);
     position: relative; overflow: hidden;
-    transition: border-color var(--transition), transform var(--transition), box-shadow var(--transition);
+    transition: border-color var(--transition), transform var(--transition), box-shadow var(--transition), translate var(--transition);
   }
 
   .product-card::after {
