@@ -18,6 +18,7 @@ npm run screenshots:login -- <id>  # salva sessão logada de um lab (necessário
 ## Tech Stack
 - **Astro v5** (SSG, `output: static`)
 - **Vanilla CSS + CSS Custom Properties** — sem Tailwind
+- **View Transitions** (`<ClientRouter />`) + **GSAP/ScrollTrigger** para motion
 - **TypeScript** (strict)
 - `@astrojs/sitemap` para SEO
 
@@ -39,6 +40,7 @@ src/
   i18n/
     translations.ts  (strings PT/EN — type Locale = 'pt' | 'en')
     utils.ts         (getTranslations(locale) helper)
+  scripts/   (client-side: header, lightbox, scrollReveal, scrollRestoration, motion/scrollMotion)
   utils/
     techIcons.ts  (getTechIconClass(tech) → Devicons CSS class string or null)
   pages/
@@ -76,7 +78,8 @@ O campo `translations.*.labsContent` é um objeto keyed por `lab.id` com `{ tagl
 - **Text**: `--text-primary: #EAE8E4`, `--text-secondary: #B0ADA8`, `--text-muted: #7A7874`
 - **Fonts**: `--font-display` (Barlow Condensed 700/800), `--font-body` (Mulish), `--font-mono` (JetBrains Mono)
 - **Spacing**: `--space-xs` a `--space-4xl` (0.25rem → 6rem)
-- **Misc**: `--radius-sm/md/lg`, `--transition: 200ms ease`, `--header-height: 64px`, `--max-width: 1200px`
+- **Motion**: `--duration-fast/base/reveal`, `--ease-standard/out`, `--reveal-stagger`; `--transition` e `--transition-slow` derivam deles
+- **Misc**: `--radius-sm/md/lg`, `--header-height: 64px`, `--max-width: 1200px`
 - Tema dark (default) + light via `data-theme` no `<html>`, salvo em `localStorage('lealtek-theme')`
 
 ### Utility classes (global.css)
@@ -85,10 +88,19 @@ O campo `translations.*.labsContent` é um objeto keyed por `lab.id` com `{ tagl
 - `.section-label` — texto uppercase monospace dourado (usado antes de headings de seção)
 - `.gold-line` — linha decorativa dourada 48px × 2px (usada entre `.section-label` e o `<h2>`)
 - `.gold` — aplica `color: var(--gold-primary)`
-- `.reveal` — elemento começa invisível (`opacity: 0`, `translateY(24px)`) e anima para visível ao entrar no viewport; `BaseLayout` registra um `IntersectionObserver` que adiciona `.visible` à classe; adicionar `.reveal-delay-1` a `.reveal-delay-4` para staggers
+- `.reveal` — elemento começa invisível (`opacity: 0`, `translateY(24px)`) e anima para visível ao entrar no viewport; `src/scripts/scrollReveal.ts` registra um `IntersectionObserver` que adiciona `.visible` à classe; adicionar `.reveal-delay-1` a `.reveal-delay-4` para staggers
 
 ### Lightbox de imagens (BaseLayout)
-Qualquer `<img>` com o atributo `data-lightbox` fica clicável e abre em um overlay fullscreen (fecha com clique fora, no `×` ou `Esc`). Markup, estilos e script globais vivem em `BaseLayout.astro` — não duplicar por página. Usado nos prints de jogos e produtos (`.featured-screenshot img`, `.screenshot-img img`, screenshots do MindCircle); não usar em logos/ícones pequenos.
+Qualquer `<img>` com o atributo `data-lightbox` fica clicável e abre em um overlay fullscreen (fecha com clique fora, no `×` ou `Esc`). Markup e estilos vivem em `BaseLayout.astro` e o script em `src/scripts/lightbox.ts` — não duplicar por página. Usado nos prints de jogos e produtos (`.featured-screenshot img`, `.screenshot-img img`, screenshots do MindCircle); não usar em logos/ícones pequenos.
+
+## Motion e navegação client-side
+
+`BaseLayout` usa `<ClientRouter />`: a navegação entre páginas não recarrega o documento.
+
+- **Scripts**: rodam uma única vez por sessão. Inicialize elementos da página em `astro:page-load`, limpe em `astro:before-swap` e prefira `<script>` processado (não `is:inline`).
+- **Header/Footer**: persistidos via `transition:persist` (chave por locale). O `src/scripts/header.ts` copia `class`/`href` dos links do Header novo; conteúdo do Header/Footer que varie por página precisa entrar nessa sincronização ou na chave.
+- **GSAP**: usar sempre `registerScrollMotion(seletorRaiz, setup)` de `src/scripts/motion/scrollMotion.ts`, no `<script>` da página — cuida do registro do ScrollTrigger, do revert entre páginas e do reduced-motion. Nunca importar no `BaseLayout`.
+- **`prefers-reduced-motion`**: toda animação nova precisa de fallback sem movimento; o conteúdo deve ser visível sem o JS de animação. View transitions já são desativadas pelo Astro.
 
 ### Padrão de cabeçalho de seção
 ```astro

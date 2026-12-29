@@ -45,9 +45,15 @@
   --max-width: 1200px;
   --header-height: 64px;
 
-  /* Transitions */
-  --transition: 200ms ease;
-  --transition-slow: 400ms ease;
+  /* Motion */
+  --duration-fast:   200ms;
+  --duration-base:   400ms;
+  --duration-reveal: 600ms;
+  --ease-standard:   ease;
+  --ease-out:        cubic-bezier(0.22, 1, 0.36, 1);
+  --reveal-stagger:  100ms;
+  --transition:      var(--duration-fast) var(--ease-standard);
+  --transition-slow: var(--duration-base) var(--ease-standard);
 
   /* Border radius */
   --radius-sm: 4px;
@@ -170,7 +176,9 @@ code, pre {
 .reveal {
   opacity: 0;
   transform: translateY(24px);
-  transition: opacity 0.6s ease, transform 0.6s ease;
+  transition:
+    opacity var(--duration-reveal) var(--ease-standard),
+    transform var(--duration-reveal) var(--ease-standard);
 }
 
 .reveal.visible {
@@ -178,10 +186,22 @@ code, pre {
   transform: translateY(0);
 }
 
-.reveal-delay-1 { transition-delay: 0.1s; }
-.reveal-delay-2 { transition-delay: 0.2s; }
-.reveal-delay-3 { transition-delay: 0.3s; }
-.reveal-delay-4 { transition-delay: 0.4s; }
+.reveal-delay-1 { transition-delay: var(--reveal-stagger); }
+.reveal-delay-2 { transition-delay: calc(var(--reveal-stagger) * 2); }
+.reveal-delay-3 { transition-delay: calc(var(--reveal-stagger) * 3); }
+.reveal-delay-4 { transition-delay: calc(var(--reveal-stagger) * 4); }
+
+/* ── Reduced Motion ───────────────────────────────────────── */
+/* View transitions are already disabled by Astro's ClientRouter in this case. */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
 
 /* ── Image ────────────────────────────────────────────────── */
 img {

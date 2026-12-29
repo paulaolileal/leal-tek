@@ -25,9 +25,17 @@ const navLinks = [
 
 const currentPath = Astro.url.pathname;
 const homeHref = `${base}/home`;
+
+// Labels and hrefs depend on these, so the header is only persisted while they match.
+const persistKey = `header-${locale}-${showLangSwitcher}`;
 ---
 
-<header class="site-header">
+<header
+  class="site-header"
+  transition:persist={persistKey}
+  transition:name="site-header"
+  transition:animate="none"
+>
   <div class="container header-inner">
     <a href={homeHref} class="logo" aria-label="LealTEK Home">
       <img src="/images/logo-completa.png" alt="LealTEK" class="logo-full" width="140" height="44" />
@@ -292,20 +300,6 @@ const homeHref = `${base}/home`;
   }
 </style>
 
-<script is:inline>
-  // Theme toggle
-  document.getElementById('theme-toggle')?.addEventListener('click', () => {
-    const html = document.documentElement;
-    const next = html.dataset.theme === 'dark' ? 'light' : 'dark';
-    html.dataset.theme = next;
-    localStorage.setItem('lealtek-theme', next);
-  });
-
-  // Mobile menu
-  const menuBtn = document.getElementById('mobile-menu-btn');
-  const mobileNav = document.getElementById('mobile-nav');
-  menuBtn?.addEventListener('click', () => {
-    const isOpen = mobileNav?.classList.toggle('open');
-    menuBtn.setAttribute('aria-expanded', String(isOpen));
-  });
+<script>
+  import '../../scripts/header';
 </script>

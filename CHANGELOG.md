@@ -8,6 +8,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- Motion foundation: native page transitions via Astro's `<ClientRouter />` with a persisted Header/Footer, motion tokens in `global.css`, a `prefers-reduced-motion` fallback for scroll reveal and smooth scrolling, and GSAP + ScrollTrigger with a `registerScrollMotion` helper (loaded only by pages that import it). Page scripts moved to `src/scripts/` so they survive client-side navigation.
+
+## [2026-12-29]
+
+### Added
+
 - Scriptorium screenshots and animated captures for the lab page, and a `DESIGN.md` index of UI decisions.
 
 ### Removed
