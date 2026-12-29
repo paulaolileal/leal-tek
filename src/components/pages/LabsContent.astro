@@ -53,7 +53,7 @@ const enrichedLabs = labProjects.map((project, i) => {
     <div class="container">
       <div class="projects-grid" data-stagger>
         {enrichedLabs.map(project => (
-            <article class="project-card">
+            <article class="project-card" data-magnetic>
               <div class="card-top">
                 <div class="card-header">
                   <Badge variant={project.statusVariant}>
@@ -148,7 +148,7 @@ const enrichedLabs = labProjects.map((project, i) => {
   .project-card {
     background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-lg);
     padding: var(--space-xl); display: flex; flex-direction: column; gap: var(--space-lg);
-    transition: border-color var(--transition), transform var(--transition), box-shadow var(--transition);
+    transition: border-color var(--transition), transform var(--transition), box-shadow var(--transition), translate var(--transition);
     position: relative; overflow: hidden;
   }
 

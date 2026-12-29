@@ -25,7 +25,7 @@ const formattedDate = date.toLocaleDateString(locale === 'pt' ? 'pt-BR' : 'en-US
 });
 ---
 
-<article class:list={['blog-card', className]}>
+<article class:list={['blog-card', className]} data-magnetic>
   <div class="blog-header">
     <time class="blog-date" datetime={date.toISOString()}>{formattedDate}</time>
     <h3 class="blog-title">

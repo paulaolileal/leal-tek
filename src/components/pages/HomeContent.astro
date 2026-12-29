@@ -36,7 +36,7 @@ const enrichedHomeLabs = labProjects.map(lab => ({
 <BaseLayout title={th.meta.title} description={th.meta.description}>
 
   <!-- ═══════════════════════════════════════════════════════ HERO -->
-  <section class="hero" data-home-hero>
+  <section class="hero hero-mesh" data-home-hero>
     <div class="container hero-container">
 
       <!-- LEFT: headline + CTA + stats -->
@@ -205,7 +205,7 @@ const enrichedHomeLabs = labProjects.map(lab => ({
       </div>
       <div class="grid-3" data-stagger>
         {enrichedHomeLabs.map((lab) => (
-            <article class="lab-card">
+            <article class="lab-card" data-magnetic>
               <div class="lab-card-top">
                 <span class:list={['lab-status', lab.status]}>
                   {lab.status === 'active' ? th.labActive : lab.status === 'wip' ? th.labWip : th.labComplete}
