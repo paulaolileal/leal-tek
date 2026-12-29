@@ -8,8 +8,8 @@ gsap.registerPlugin(SplitText);
 const FLOAT_CARD_DISTANCE = -10;
 const FLOAT_PILL_DISTANCE = 6;
 
-// Other pages also have a `.hero`, and this listener outlives the home page.
-registerScrollMotion('[data-hero-intro]', (root) => {
+// `.hero` is shared by other pages, and this script stays loaded across navigations.
+registerScrollMotion('[data-home-hero]', (root) => {
   const select = gsap.utils.selector(root);
   // Visible before we take over means the CSS fallback already revealed the hero:
   // replaying the intro would make it blink.

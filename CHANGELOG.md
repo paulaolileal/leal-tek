@@ -18,7 +18,6 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ### Fixed
 
 - Home LCP and CLS regressions from the motion work: the hero subtitle now paints immediately (CSS slide, no fade) and fonts no longer swap in late.
-- JavaScript errors on other pages with a `.hero` section after client-side navigation away from the home page.
 
 ## [2026-12-29]
 

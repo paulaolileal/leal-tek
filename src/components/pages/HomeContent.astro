@@ -36,7 +36,7 @@ const enrichedHomeLabs = labProjects.map(lab => ({
 <BaseLayout title={th.meta.title} description={th.meta.description}>
 
   <!-- ═══════════════════════════════════════════════════════ HERO -->
-  <section class="hero hero-mesh" data-hero-intro>
+  <section class="hero hero-mesh" data-home-hero>
     <div class="container hero-container">
 
       <!-- LEFT: headline + CTA + stats -->
@@ -313,8 +313,8 @@ const enrichedHomeLabs = labProjects.map(lab => ({
 </BaseLayout>
 
 <script>
-  import '../../scripts/motion/staggerReveal';
   import '../../scripts/motion/heroIntro';
+  import '../../scripts/motion/staggerReveal';
 </script>
 
 <style>
