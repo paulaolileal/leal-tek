@@ -42,22 +42,22 @@ const enrichedHomeLabs = labProjects.map(lab => ({
       <!-- LEFT: headline + CTA + stats -->
       <div class="hero-left">
         <div class="hero-content">
-          <span class="section-label hero-label">LealTEK</span>
+          <span class="section-label hero-label" data-intro>LealTEK</span>
 
-          <h1 class="hero-headline">
+          <h1 class="hero-headline" data-intro>
             {th.heroHeadline1}<br />
             <em>{th.heroHeadline2}</em>
           </h1>
 
-          <p class="hero-sub">{th.heroSub}</p>
+          <p class="hero-sub" data-intro>{th.heroSub}</p>
 
-          <div class="hero-actions">
+          <div class="hero-actions" data-intro>
             <Button href={`${base}/products`} variant="primary" size="lg">{th.cta1}</Button>
             <Button href={`${base}/about`} variant="secondary" size="lg">{th.cta2}</Button>
           </div>
         </div>
 
-        <div class="hero-stats">
+        <div class="hero-stats" data-intro>
           <div class="stat-item">
             <span class="stat-value">10+</span>
             <span class="stat-label">{th.statYears}</span>
@@ -81,7 +81,7 @@ const enrichedHomeLabs = labProjects.map(lab => ({
       </div>
 
       <!-- RIGHT: floating product cards visual -->
-      <div class="hero-visual" aria-hidden="true">
+      <div class="hero-visual" data-intro aria-hidden="true">
         <!-- MindCircle card -->
         <div class="vis-card vis-card-mc">
           <div class="vis-card-row">
@@ -314,6 +314,7 @@ const enrichedHomeLabs = labProjects.map(lab => ({
 
 <script>
   import '../../scripts/motion/staggerReveal';
+  import '../../scripts/motion/heroIntro';
 </script>
 
 <style>
@@ -351,7 +352,6 @@ const enrichedHomeLabs = labProjects.map(lab => ({
 
   .hero-label {
     display: inline-block;
-    animation: fadeSlideDown 0.6s ease both;
   }
 
   .hero-headline {
@@ -360,7 +360,6 @@ const enrichedHomeLabs = labProjects.map(lab => ({
     line-height: 1.0;
     letter-spacing: -0.03em;
     color: var(--text-primary);
-    animation: fadeSlideUp 0.7s 0.1s ease both;
   }
 
   .hero-headline em {
@@ -378,13 +377,16 @@ const enrichedHomeLabs = labProjects.map(lab => ({
     height: 3px;
     background: linear-gradient(90deg, var(--gold-primary), var(--gold-light), transparent);
     border-radius: 2px;
-    animation: lineGrow 0.8s 0.6s ease both;
     transform-origin: left;
+    transform: scaleX(var(--underline-scale, 1));
   }
 
-  @keyframes lineGrow {
-    from { transform: scaleX(0); }
-    to   { transform: scaleX(1); }
+  /* Word wrappers are created at runtime by SplitText, hence :global.
+     The padding/margin pair keeps descenders from being clipped by the mask. */
+  .hero-headline :global(.hero-word-mask) {
+    padding-block: 0.12em;
+    margin-block: -0.12em;
+    vertical-align: top;
   }
 
   .hero-sub {
@@ -392,14 +394,12 @@ const enrichedHomeLabs = labProjects.map(lab => ({
     color: var(--text-secondary);
     max-width: 480px;
     line-height: 1.7;
-    animation: fadeSlideUp 0.7s 0.2s ease both;
   }
 
   .hero-actions {
     display: flex;
     gap: var(--space-md);
     flex-wrap: wrap;
-    animation: fadeSlideUp 0.7s 0.3s ease both;
   }
 
   .hero-stats {
@@ -409,7 +409,6 @@ const enrichedHomeLabs = labProjects.map(lab => ({
     border: 1px solid var(--border);
     border-radius: var(--radius-lg);
     overflow: hidden;
-    animation: fadeSlideUp 0.7s 0.4s ease both;
     width: fit-content;
   }
 
@@ -447,7 +446,6 @@ const enrichedHomeLabs = labProjects.map(lab => ({
   .hero-visual {
     position: relative;
     height: 420px;
-    animation: fadeSlideUp 0.8s 0.4s ease both;
   }
 
   .vis-ring {
@@ -488,14 +486,12 @@ const enrichedHomeLabs = labProjects.map(lab => ({
     top: 20px; left: 0;
     border-color: rgba(59, 158, 245, 0.25);
     background: linear-gradient(135deg, var(--bg-card), rgba(59, 158, 245, 0.04));
-    animation: float 6s ease-in-out infinite;
   }
 
   .vis-card-myth {
     bottom: 40px; right: 0;
     border-color: rgba(200, 151, 58, 0.3);
     background: linear-gradient(135deg, var(--bg-card), rgba(200, 151, 58, 0.04));
-    animation: float 6s 1.5s ease-in-out infinite;
   }
 
   .vis-card-mini {
@@ -509,7 +505,6 @@ const enrichedHomeLabs = labProjects.map(lab => ({
     transform: translateY(-50%);
     border-color: rgba(167, 139, 250, 0.3);
     background: linear-gradient(135deg, var(--bg-card), rgba(167, 139, 250, 0.05));
-    animation: floatCenterLeft 6s 0.8s ease-in-out infinite;
   }
 
   .vis-card-games {
@@ -517,22 +512,6 @@ const enrichedHomeLabs = labProjects.map(lab => ({
     transform: translateY(-50%);
     border-color: rgba(74, 222, 128, 0.3);
     background: linear-gradient(135deg, var(--bg-card), rgba(74, 222, 128, 0.05));
-    animation: floatCenterRight 6s 2.2s ease-in-out infinite;
-  }
-
-  @keyframes floatCenterLeft {
-    0%, 100% { transform: translateY(-50%); }
-    50%       { transform: translateY(calc(-50% - 10px)); }
-  }
-
-  @keyframes floatCenterRight {
-    0%, 100% { transform: translateY(-50%); }
-    50%       { transform: translateY(calc(-50% - 10px)); }
-  }
-
-  @keyframes float {
-    0%, 100% { transform: translateY(0px); }
-    50%       { transform: translateY(-10px); }
   }
 
   .vis-card-row {
@@ -571,7 +550,6 @@ const enrichedHomeLabs = labProjects.map(lab => ({
     border-radius: 50%;
     background: #4ADE80;
     box-shadow: 0 0 8px rgba(74, 222, 128, 0.6);
-    animation: pulse-dot 2s ease-in-out infinite;
     flex-shrink: 0;
   }
 
@@ -624,7 +602,7 @@ const enrichedHomeLabs = labProjects.map(lab => ({
     color: var(--text-muted);
     white-space: nowrap;
     pointer-events: none;
-    animation: floatPill 7s ease-in-out infinite;
+    opacity: 0.8;
   }
 
   /*
@@ -636,37 +614,25 @@ const enrichedHomeLabs = labProjects.map(lab => ({
   */
 
   /* center pair — sits in the gap between the Labs and Games mini cards */
-  .pill-csharp { top: 44%; left: 47%; transform: translateX(-50%); animation-name: floatPillCentered; animation-delay: 0s; }
-  .pill-ia     { top: 52%; left: 53%; transform: translateX(-50%); animation-name: floatPillCentered; animation-delay: 0.6s; }
+  .pill-csharp { top: 44%; left: 47%; transform: translateX(-50%);}
+  .pill-ia     { top: 52%; left: 53%; transform: translateX(-50%);}
 
   /* top-right scatter — cleared of MindCircle's fixed 220px width */
-  .pill-leadership { top: 2%;  left: 250px; animation-delay: 0.2s; }
-  .pill-clean-arch { top: 15%; left: 246px; animation-delay: 1.4s; }
-  .pill-ddd        { top: 27%; left: 300px; animation-delay: 0.8s; }
-  .pill-solid      { top: 36%; left: 270px; animation-delay: 2s; }
+  .pill-leadership { top: 2%;  left: 250px;}
+  .pill-clean-arch { top: 15%; left: 246px;}
+  .pill-ddd        { top: 27%; left: 300px;}
+  .pill-solid      { top: 36%; left: 270px;}
 
   /* bottom-left scatter — cleared of Myth's fixed 220px width */
-  .pill-postgres   { top: 56%; left: 4px;   animation-delay: 0.4s; }
-  .pill-azure      { top: 66%; left: 6px;   animation-delay: 1.2s; }
-  .pill-typescript { top: 74%; left: 4px;   animation-delay: 1s; }
-  .pill-sql        { top: 83%; left: 6px;   animation-delay: 1.8s; }
-  .pill-signalr    { top: 83%; left: 66px;  animation-delay: 0.2s; }
+  .pill-postgres   { top: 56%; left: 4px;  }
+  .pill-azure      { top: 66%; left: 6px;  }
+  .pill-typescript { top: 74%; left: 4px;  }
+  .pill-sql        { top: 83%; left: 6px;  }
+  .pill-signalr    { top: 83%; left: 66px; }
 
   /* below Myth — full width free */
-  .pill-kubernetes { top: 93%; left: 4px;   animation-delay: 1.6s; }
-  .pill-helm       { top: 93%; left: 140px; animation-delay: 2.4s; }
-
-  @keyframes floatPill {
-    0%, 100% { transform: translateY(0px) translateX(0px); opacity: 0.6; }
-    33%       { transform: translateY(-6px) translateX(3px); opacity: 1; }
-    66%       { transform: translateY(4px) translateX(-2px); opacity: 0.8; }
-  }
-
-  @keyframes floatPillCentered {
-    0%, 100% { transform: translateX(-50%) translateY(0px); opacity: 0.6; }
-    33%       { transform: translateX(-50%) translateY(-6px); opacity: 1; }
-    66%       { transform: translateX(-50%) translateY(4px); opacity: 0.8; }
-  }
+  .pill-kubernetes { top: 93%; left: 4px;  }
+  .pill-helm       { top: 93%; left: 140px;}
 
   /* ── SCROLL HINT ── */
   .scroll-hint {
@@ -683,7 +649,6 @@ const enrichedHomeLabs = labProjects.map(lab => ({
     display: block;
     width: 1px; height: 48px;
     background: linear-gradient(to bottom, var(--gold-primary), transparent);
-    animation: scrollPulse 2s ease-in-out infinite;
   }
 
   @keyframes scrollPulse {
@@ -691,14 +656,23 @@ const enrichedHomeLabs = labProjects.map(lab => ({
     50%       { opacity: 1;   transform: scaleY(1);   transform-origin: top; }
   }
 
-  @keyframes fadeSlideDown {
-    from { opacity: 0; transform: translateY(-12px); }
-    to   { opacity: 1; transform: translateY(0); }
+  /* ── HERO MOTION ── */
+  @media (prefers-reduced-motion: no-preference) {
+    .vis-live-dot { animation: pulse-dot 2s ease-in-out infinite; }
+    .scroll-line  { animation: scrollPulse 2s ease-in-out infinite; }
   }
 
-  @keyframes fadeSlideUp {
-    from { opacity: 0; transform: translateY(20px); }
-    to   { opacity: 1; transform: translateY(0); }
+  /* Avoids a flash of the final state before the intro timeline takes over.
+     The fallback animation reveals the hero if the script never arrives. */
+  @media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+    .hero:not([data-intro-ready]) [data-intro] {
+      visibility: hidden;
+      animation: introFallback 0s 3s forwards;
+    }
+  }
+
+  @keyframes introFallback {
+    to { visibility: visible; }
   }
 
   /* ── SECTIONS ── */

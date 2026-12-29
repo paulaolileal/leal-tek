@@ -11,6 +11,9 @@ Fundação implementada em 2026-12-29: Header e Footer persistidos entre página
 ## Scroll storytelling e bento grids
 
 Implementado em 2026-12-29. Grids de cards revelam em sequência (`data-stagger` + `ScrollTrigger.batch`); `.reveal` fica só para blocos isolados. O "pin" é `position: sticky` com scroll nativo (features do MindCircle), sem `pin` do ScrollTrigger nem scroll-jacking. Bento grids mudam só o tamanho das células, preservando a ordem do DOM. Convenções em `CLAUDE.md`.
+## Hero da home: uma única timeline, sem reveals isolados
+
+`heroIntro.ts` orquestra headline (por palavra, com máscara, via `SplitText`), textos, CTAs, stats e cards; os loops de flutuação começam quando a entrada termina. Todo movimento do hero é do GSAP (nada de `@keyframes` disputando `transform`); sob reduced-motion o hero é totalmente estático.
 
 ## Identidade visual: dark/gold, Barlow Condensed + Mulish
 
