@@ -9,6 +9,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ### Added
 
 - Motion foundation: native page transitions via Astro's `<ClientRouter />` with a persisted Header/Footer, motion tokens in `global.css`, a `prefers-reduced-motion` fallback for scroll reveal and smooth scrolling, and GSAP + ScrollTrigger with a `registerScrollMotion` helper (loaded only by pages that import it). Page scripts moved to `src/scripts/` so they survive client-side navigation.
+- Motion storytelling on the home hero: a GSAP intro timeline with per-word kinetic headline (`SplitText`), staggered copy, CTAs, stats and floating cards, followed by idle float loops. Static under `prefers-reduced-motion`, and all other decorative hero loops are disabled there too. `registerScrollMotion` now also runs as soon as the script loads, without waiting for images.
 
 ## [2026-12-29]
 

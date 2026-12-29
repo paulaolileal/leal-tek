@@ -99,7 +99,8 @@ Qualquer `<img>` com o atributo `data-lightbox` fica clicável e abre em um over
 
 - **Scripts**: rodam uma única vez por sessão. Inicialize elementos da página em `astro:page-load`, limpe em `astro:before-swap` e prefira `<script>` processado (não `is:inline`).
 - **Header/Footer**: persistidos via `transition:persist` (chave por locale). O `src/scripts/header.ts` copia `class`/`href` dos links do Header novo; conteúdo do Header/Footer que varie por página precisa entrar nessa sincronização ou na chave.
-- **GSAP**: usar sempre `registerScrollMotion(seletorRaiz, setup)` de `src/scripts/motion/scrollMotion.ts`, no `<script>` da página — cuida do registro do ScrollTrigger, do revert entre páginas e do reduced-motion. Nunca importar no `BaseLayout`.
+- **GSAP**: usar sempre `registerScrollMotion(seletorRaiz, setup)` de `src/scripts/motion/scrollMotion.ts`, no `<script>` da página — cuida do registro do ScrollTrigger, do revert entre páginas e do reduced-motion. Nunca importar no `BaseLayout`. O setup roda assim que o script carrega (sem esperar imagens) e a cada `astro:page-load`.
+- **Hero da home**: timeline de entrada + float loops em `src/scripts/motion/heroIntro.ts`. Elementos com `data-intro` ficam ocultos até o script assumir (com fallback CSS de 3s); um elemento novo do hero que entre na timeline precisa estar dentro de um `data-intro`. Não animar `transform` por CSS em elementos que o GSAP move.
 - **`prefers-reduced-motion`**: toda animação nova precisa de fallback sem movimento; o conteúdo deve ser visível sem o JS de animação. View transitions já são desativadas pelo Astro.
 
 ### Padrão de cabeçalho de seção

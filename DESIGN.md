@@ -8,6 +8,10 @@ Decidido no estudo de redesign visual (2026-11-26, Agent Board card `c73cf1b4-c1
 
 Fundação implementada em 2026-12-29: Header e Footer persistidos entre páginas (o Header fica fora do fade, com `transition:animate="none"`), tokens de duração/easing em `global.css` e `registerScrollMotion` como única porta de entrada do GSAP. Convenções em `CLAUDE.md` ("Motion e navegação client-side").
 
+## Hero da home: uma única timeline, sem reveals isolados
+
+`heroIntro.ts` orquestra headline (por palavra, com máscara, via `SplitText`), textos, CTAs, stats e cards; os loops de flutuação começam quando a entrada termina. Todo movimento do hero é do GSAP (nada de `@keyframes` disputando `transform`); sob reduced-motion o hero é totalmente estático.
+
 ## Identidade visual: dark/gold, Barlow Condensed + Mulish
 
 Paleta e tipografia já em uso em `src/styles/global.css` (gold `#C8973A`/`#E0B05A`, dark `#0C0D0F`/`#111316`, display Barlow Condensed, body Mulish, mono JetBrains Mono). O redesign visual/motion em andamento aprofunda essa identidade (grain texture, gradiente mesh dourado, microinterações) em vez de substituí-la.
