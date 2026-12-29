@@ -40,8 +40,7 @@ src/
   i18n/
     translations.ts  (strings PT/EN — type Locale = 'pt' | 'en')
     utils.ts         (getTranslations(locale) helper)
-  scripts/   (client-side: header, lightbox, scrollReveal, scrollRestoration, motion/{scrollMotion,staggerReveal,featureStory})
-  scripts/   (client-side: header, lightbox, magneticHover, scrollReveal, scrollRestoration, motion/scrollMotion)
+  scripts/   (client-side: header, lightbox, magneticHover, scrollReveal, scrollRestoration, motion/{scrollMotion,staggerReveal,featureStory,heroIntro})
   utils/
     techIcons.ts  (getTechIconClass(tech) → Devicons CSS class string or null)
   pages/
@@ -77,7 +76,7 @@ O campo `translations.*.labsContent` é um objeto keyed por `lab.id` com `{ tagl
 - **Backgrounds**: `--bg: #0C0D0F`, `--bg-surface: #111316`, `--bg-card: #161820`, `--bg-card-hover: #1C1F28`
 - **Borders**: `--border: #1E2229`, `--border-accent: #2A2E3A`
 - **Text**: `--text-primary: #EAE8E4`, `--text-secondary: #B0ADA8`, `--text-muted: #7A7874`
-- **Fonts**: `--font-display` (Barlow Condensed 700/800), `--font-body` (Mulish), `--font-mono` (JetBrains Mono)
+- **Fonts**: `--font-display` (Barlow Condensed 700/800), `--font-body` (Mulish), `--font-mono` (JetBrains Mono) — hospedadas no próprio site via `@fontsource`, importadas no `BaseLayout` com preload das duas do hero; não voltar ao Google Fonts (a troca tardia causava CLS)
 - **Spacing**: `--space-xs` a `--space-4xl` (0.25rem → 6rem)
 - **Motion**: `--duration-fast/base/reveal`, `--ease-standard/out`, `--reveal-stagger`; `--transition` e `--transition-slow` derivam deles
 - **Misc**: `--radius-sm/md/lg`, `--header-height: 64px`, `--max-width: 1200px`
@@ -105,12 +104,11 @@ Qualquer `<img>` com o atributo `data-lightbox` fica clicável e abre em um over
 
 - **Scripts**: rodam uma única vez por sessão. Inicialize elementos da página em `astro:page-load`, limpe em `astro:before-swap` e prefira `<script>` processado (não `is:inline`).
 - **Header/Footer**: persistidos via `transition:persist` (chave por locale). O `src/scripts/header.ts` copia `class`/`href` dos links do Header novo; conteúdo do Header/Footer que varie por página precisa entrar nessa sincronização ou na chave.
-- **GSAP**: usar sempre `registerScrollMotion(seletorRaiz, setup)` de `src/scripts/motion/scrollMotion.ts`, no `<script>` da página — cuida do registro do ScrollTrigger, do revert entre páginas e do reduced-motion. Nunca importar no `BaseLayout`.
 - **Grids de cards**: para revelar em sequência, marque o contêiner com `data-stagger` (não use `.reveal` nos itens) e importe `src/scripts/motion/staggerReveal.ts` no `<script>` da página. Os itens são os filhos diretos. O CSS de pré-ocultação fica em `global.css`.
 - **Storytelling com "pin"**: usar `position: sticky` + ScrollTrigger só para destaque/progresso (`motion/featureStory.ts`, seção de features do MindCircle); nada de `pin`/scroll-jacking.
 - **Bento grids**: variar o tamanho das células por `grid-column`, sem `order` nem `grid-auto-flow: dense` — a ordem do DOM é a ordem de leitura.
 - **GSAP**: usar sempre `registerScrollMotion(seletorRaiz, setup)` de `src/scripts/motion/scrollMotion.ts`, no `<script>` da página — cuida do registro do ScrollTrigger, do revert entre páginas e do reduced-motion. Nunca importar no `BaseLayout`. O setup roda assim que o script carrega (sem esperar imagens) e a cada `astro:page-load`.
-- **Hero da home**: timeline de entrada + float loops em `src/scripts/motion/heroIntro.ts`. Elementos com `data-intro` ficam ocultos até o script assumir (com fallback CSS de 3s); um elemento novo do hero que entre na timeline precisa estar dentro de um `data-intro`. Não animar `transform` por CSS em elementos que o GSAP move.
+- **Hero da home**: timeline de entrada + float loops em `src/scripts/motion/heroIntro.ts`. Elementos com `data-intro` ficam ocultos até o script assumir (com fallback CSS de 3s); um elemento novo do hero que entre na timeline precisa estar dentro de um `data-intro`. Exceção: `.hero-sub` é o elemento de LCP e nunca é ocultado (só desliza por CSS). A timeline se ancora em `[data-hero-intro]`, não em `.hero` (outras páginas usam essa classe). Não animar `transform` por CSS em elementos que o GSAP move.
 - **`prefers-reduced-motion`**: toda animação nova precisa de fallback sem movimento; o conteúdo deve ser visível sem o JS de animação. View transitions já são desativadas pelo Astro.
 
 ### Padrão de cabeçalho de seção

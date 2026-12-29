@@ -2,6 +2,15 @@
 import { ClientRouter } from 'astro:transitions';
 import Header from './Header.astro';
 import Footer from './Footer.astro';
+// Fonts are self-hosted so they arrive with the page instead of swapping in late.
+import '@fontsource/barlow-condensed/400.css';
+import '@fontsource/barlow-condensed/600.css';
+import '@fontsource/barlow-condensed/700.css';
+import '@fontsource/barlow-condensed/800.css';
+import '@fontsource-variable/mulish';
+import '@fontsource-variable/jetbrains-mono';
+import displayFontUrl from '@fontsource/barlow-condensed/files/barlow-condensed-latin-800-normal.woff2?url';
+import bodyFontUrl from '@fontsource-variable/mulish/files/mulish-latin-wght-normal.woff2?url';
 import '../../../src/styles/global.css';
 import { getTranslations } from '../../i18n/utils';
 import type { Locale } from '../../i18n/translations';
@@ -64,6 +73,10 @@ const enURL = locale === 'en' ? canonicalURL : alternateURL;
     <meta name="twitter:title" content={`${title} — LealTEK`} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={new URL(image, Astro.site)} />
+
+    <!-- Above-the-fold fonts, preloaded to avoid layout shifts on swap -->
+    <link rel="preload" as="font" type="font/woff2" href={displayFontUrl} crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href={bodyFontUrl} crossorigin />
 
     <!-- Devicons -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/devicon@2.16.0/devicon.min.css" />

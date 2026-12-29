@@ -1,4 +1,4 @@
-// Home hero storytelling: an orchestrated intro timeline (label → headline → copy →
+// Home hero storytelling: an orchestrated intro timeline (label → headline →
 // actions → stats, with the floating cards alongside) followed by idle float loops.
 import { SplitText } from 'gsap/SplitText';
 import { gsap, registerScrollMotion } from './scrollMotion';
@@ -8,7 +8,8 @@ gsap.registerPlugin(SplitText);
 const FLOAT_CARD_DISTANCE = -10;
 const FLOAT_PILL_DISTANCE = 6;
 
-registerScrollMotion('.hero', (root) => {
+// Other pages also have a `.hero`, and this listener outlives the home page.
+registerScrollMotion('[data-hero-intro]', (root) => {
   const select = gsap.utils.selector(root);
   // Visible before we take over means the CSS fallback already revealed the hero:
   // replaying the intro would make it blink.
@@ -40,8 +41,7 @@ function createIntroTimeline(select: (selector: string) => Element[]): gsap.core
     .from(select('.hero-label'), { autoAlpha: 0, y: -12 })
     .from(headline.words, { yPercent: 120, rotation: 5, duration: 0.8, stagger: 0.1, ease: 'power4.out' }, '-=0.4')
     .fromTo(select('.hero-headline em'), { '--underline-scale': 0 }, { '--underline-scale': 1 }, '-=0.4')
-    .from(select('.hero-sub'), { autoAlpha: 0, y: 20 }, '<-0.1')
-    .from(select('.hero-actions'), { autoAlpha: 0, y: 20 }, '<0.15')
+    .from(select('.hero-actions'), { autoAlpha: 0, y: 20 }, '<')
     .from(select('.hero-stats'), { autoAlpha: 0, y: 20 }, '<0.15')
     .from(select('.stat-item'), { autoAlpha: 0, y: 12, stagger: 0.08, duration: 0.4 }, '<0.1')
     .from(select('.vis-ring'), { autoAlpha: 0, scale: 0.6, stagger: 0.12, duration: 1 }, 0.2)

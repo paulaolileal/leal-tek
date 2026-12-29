@@ -3,8 +3,6 @@
    Fonts: Barlow Condensed (display) + Mulish (body) + JetBrains Mono
    ============================================================ */
 
-@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800&family=Mulish:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
-
 /* ── CSS Custom Properties ────────────────────────────────── */
 :root {
   /* Brand colors (from logo) */
@@ -33,8 +31,8 @@
 
   /* Typography */
   --font-display:   'Barlow Condensed', system-ui, sans-serif;
-  --font-body:      'Mulish', system-ui, sans-serif;
-  --font-mono:      'JetBrains Mono', monospace;
+  --font-body:      'Mulish Variable', system-ui, sans-serif;
+  --font-mono:      'JetBrains Mono Variable', monospace;
 
   /* Spacing scale */
   --space-xs:  0.25rem;

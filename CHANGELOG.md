@@ -10,12 +10,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 - Visual polish: subtle film grain over the dark theme background, a discreet gold gradient mesh behind the home hero (both themes), and magnetic hover on primary/secondary buttons and product, game, lab and blog cards (fine pointers only, disabled under `prefers-reduced-motion`).
 - Motion foundation: native page transitions via Astro's `<ClientRouter />` with a persisted Header/Footer, motion tokens in `global.css`, a `prefers-reduced-motion` fallback for scroll reveal and smooth scrolling, and GSAP + ScrollTrigger with a `registerScrollMotion` helper (loaded only by pages that import it). Page scripts moved to `src/scripts/` so they survive client-side navigation.
-<<<<<<< HEAD
 - Scroll storytelling with GSAP ScrollTrigger: card grids (home, products, labs, games, blog, MindCircle, Myth) now reveal in sequence via `data-stagger`, and the MindCircle features section keeps its intro sticky while the current feature is highlighted and a progress bar fills. Both are skipped under `prefers-reduced-motion`.
+- Self-hosted fonts (`@fontsource`) with the two hero fonts preloaded, replacing the Google Fonts `@import`.
 - Modular bento layouts for the products, labs, games and blog grids, keeping DOM order as reading order (`GameCard` gained a `wide` variant).
-=======
 - Motion storytelling on the home hero: a GSAP intro timeline with per-word kinetic headline (`SplitText`), staggered copy, CTAs, stats and floating cards, followed by idle float loops. Static under `prefers-reduced-motion`, and all other decorative hero loops are disabled there too. `registerScrollMotion` now also runs as soon as the script loads, without waiting for images.
->>>>>>> worktree-card-186632ff
+
+### Fixed
+
+- Home LCP and CLS regressions from the motion work: the hero subtitle now paints immediately (CSS slide, no fade) and fonts no longer swap in late.
+- JavaScript errors on other pages with a `.hero` section after client-side navigation away from the home page.
 
 ## [2026-12-29]
 

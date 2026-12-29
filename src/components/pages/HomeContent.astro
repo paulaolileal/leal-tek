@@ -36,7 +36,7 @@ const enrichedHomeLabs = labProjects.map(lab => ({
 <BaseLayout title={th.meta.title} description={th.meta.description}>
 
   <!-- ═══════════════════════════════════════════════════════ HERO -->
-  <section class="hero hero-mesh">
+  <section class="hero hero-mesh" data-hero-intro>
     <div class="container hero-container">
 
       <!-- LEFT: headline + CTA + stats -->
@@ -49,7 +49,7 @@ const enrichedHomeLabs = labProjects.map(lab => ({
             <em>{th.heroHeadline2}</em>
           </h1>
 
-          <p class="hero-sub" data-intro>{th.heroSub}</p>
+          <p class="hero-sub">{th.heroSub}</p>
 
           <div class="hero-actions" data-intro>
             <Button href={`${base}/products`} variant="primary" size="lg">{th.cta1}</Button>
@@ -669,6 +669,16 @@ const enrichedHomeLabs = labProjects.map(lab => ({
       visibility: hidden;
       animation: introFallback 0s 3s forwards;
     }
+  }
+
+  /* The subtitle is the LCP element: it slides in with CSS from the first paint and
+     is never hidden, so neither GSAP loading nor the intro delays it. */
+  @media (prefers-reduced-motion: no-preference) {
+    .hero-sub { animation: subtitleRise var(--duration-reveal) var(--ease-out) both; }
+  }
+
+  @keyframes subtitleRise {
+    from { transform: translateY(20px); }
   }
 
   @keyframes introFallback {
