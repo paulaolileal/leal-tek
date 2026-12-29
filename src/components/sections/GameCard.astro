@@ -25,7 +25,7 @@ const features = tg?.features ?? game.features;
 const disclaimer = tg?.disclaimer ?? game.disclaimer;
 ---
 
-<article class:list={['game-card', className, { compact }]}>
+<article class:list={['game-card', className, { compact }]} data-magnetic>
   {game.image && (
     <div class="game-screenshot">
       <img

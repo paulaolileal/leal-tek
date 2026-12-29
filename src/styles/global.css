@@ -26,6 +26,11 @@
   --shadow-card:    0 4px 24px rgba(0,0,0,0.5);
   --shadow-gold:    0 0 20px rgba(200, 151, 58, 0.15);
 
+  /* Surface polish: film grain over --bg and hero gold mesh intensity */
+  --grain-image:    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.07'/%3E%3C/svg%3E");
+  --mesh-strong:    14%;
+  --mesh-soft:      8%;
+
   /* Typography */
   --font-display:   'Barlow Condensed', system-ui, sans-serif;
   --font-body:      'Mulish', system-ui, sans-serif;
@@ -74,6 +79,9 @@
   --text-muted:     #8A8784;
   --shadow-card:    0 2px 16px rgba(0,0,0,0.08);
   --shadow-gold:    0 0 20px rgba(200, 151, 58, 0.1);
+  --grain-image:    none;
+  --mesh-strong:    16%;
+  --mesh-soft:      10%;
 }
 
 /* ── Reset ────────────────────────────────────────────────── */
@@ -93,6 +101,7 @@ html {
 body {
   font-family: var(--font-body);
   background-color: var(--bg);
+  background-image: var(--grain-image);
   color: var(--text-primary);
   line-height: 1.6;
   min-height: 100vh;
@@ -170,6 +179,24 @@ code, pre {
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--gold-primary);
+}
+
+/* ── Hero Gold Mesh ───────────────────────────────────────── */
+/* Static backdrop: the host must be positioned and keep its content above it. */
+.hero-mesh::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 50% 55% at 82% 18%,
+      color-mix(in srgb, var(--gold-primary) var(--mesh-strong), transparent), transparent 70%),
+    radial-gradient(ellipse 45% 50% at 8% 72%,
+      color-mix(in srgb, var(--gold-light) var(--mesh-soft), transparent), transparent 70%),
+    radial-gradient(ellipse 40% 40% at 55% 60%,
+      color-mix(in srgb, var(--gold-primary) var(--mesh-soft), transparent), transparent 70%);
+  /* Fades the gradients out before the section edge to avoid a hard cut. */
+  mask-image: linear-gradient(to bottom, #000 70%, transparent);
 }
 
 /* ── Scroll Reveal Animation ──────────────────────────────── */

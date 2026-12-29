@@ -8,6 +8,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- Visual polish: subtle film grain over the dark theme background, a discreet gold gradient mesh behind the home hero (both themes), and magnetic hover on primary/secondary buttons and product, game, lab and blog cards (fine pointers only, disabled under `prefers-reduced-motion`).
 - Motion foundation: native page transitions via Astro's `<ClientRouter />` with a persisted Header/Footer, motion tokens in `global.css`, a `prefers-reduced-motion` fallback for scroll reveal and smooth scrolling, and GSAP + ScrollTrigger with a `registerScrollMotion` helper (loaded only by pages that import it). Page scripts moved to `src/scripts/` so they survive client-side navigation.
 
 ## [2026-12-29]

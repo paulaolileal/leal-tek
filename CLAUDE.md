@@ -40,7 +40,7 @@ src/
   i18n/
     translations.ts  (strings PT/EN — type Locale = 'pt' | 'en')
     utils.ts         (getTranslations(locale) helper)
-  scripts/   (client-side: header, lightbox, scrollReveal, scrollRestoration, motion/scrollMotion)
+  scripts/   (client-side: header, lightbox, magneticHover, scrollReveal, scrollRestoration, motion/scrollMotion)
   utils/
     techIcons.ts  (getTechIconClass(tech) → Devicons CSS class string or null)
   pages/
@@ -89,6 +89,11 @@ O campo `translations.*.labsContent` é um objeto keyed por `lab.id` com `{ tagl
 - `.gold-line` — linha decorativa dourada 48px × 2px (usada entre `.section-label` e o `<h2>`)
 - `.gold` — aplica `color: var(--gold-primary)`
 - `.reveal` — elemento começa invisível (`opacity: 0`, `translateY(24px)`) e anima para visível ao entrar no viewport; `src/scripts/scrollReveal.ts` registra um `IntersectionObserver` que adiciona `.visible` à classe; adicionar `.reveal-delay-1` a `.reveal-delay-4` para staggers
+
+### Polish visual
+- **Grain**: `--grain-image` no `background-image` do `body` (só dark; `none` no light).
+- **Gradiente mesh**: classe `.hero-mesh` (host precisa ser `position: relative`, com o conteúdo acima); intensidade via `--mesh-strong`/`--mesh-soft`.
+- **Hover magnético**: atributo `data-magnetic` (`src/scripts/magneticHover.ts`, delegado no `document`). Já aplicado nos botões `primary`/`secondary` e nos cards. Usa a propriedade `translate`, então compõe com `transform`; inclua `translate` no `transition` do elemento (ou use `all`).
 
 ### Lightbox de imagens (BaseLayout)
 Qualquer `<img>` com o atributo `data-lightbox` fica clicável e abre em um overlay fullscreen (fecha com clique fora, no `×` ou `Esc`). Markup e estilos vivem em `BaseLayout.astro` e o script em `src/scripts/lightbox.ts` — não duplicar por página. Usado nos prints de jogos e produtos (`.featured-screenshot img`, `.screenshot-img img`, screenshots do MindCircle); não usar em logos/ícones pequenos.

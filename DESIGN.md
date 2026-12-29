@@ -8,6 +8,10 @@ Decidido no estudo de redesign visual (2026-11-26, Agent Board card `c73cf1b4-c1
 
 Fundação implementada em 2026-12-29: Header e Footer persistidos entre páginas (o Header fica fora do fade, com `transition:animate="none"`), tokens de duração/easing em `global.css` e `registerScrollMotion` como única porta de entrada do GSAP. Convenções em `CLAUDE.md` ("Motion e navegação client-side").
 
+## Polish visual: grain, gradiente mesh e hover magnético
+
+Grain é um SVG `feTurbulence` inline (`--grain-image`) no fundo do `body`, só no tema dark, atrás de todo o conteúdo (não afeta o contraste do texto). Gradiente mesh dourado é a utility estática `.hero-mesh`, com intensidade por tema. Hover magnético é o atributo `data-magnetic` + `src/scripts/magneticHover.ts`: vanilla, porque vale em todas as páginas e o GSAP não entra no bundle global.
+
 ## Identidade visual: dark/gold, Barlow Condensed + Mulish
 
 Paleta e tipografia já em uso em `src/styles/global.css` (gold `#C8973A`/`#E0B05A`, dark `#0C0D0F`/`#111316`, display Barlow Condensed, body Mulish, mono JetBrains Mono). O redesign visual/motion em andamento aprofunda essa identidade (grain texture, gradiente mesh dourado, microinterações) em vez de substituí-la.
