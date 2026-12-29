@@ -1,4 +1,5 @@
 ---
+import Media from '../ui/Media.astro';
 import BaseLayout from '../layout/BaseLayout.astro';
 import Button from '../ui/Button.astro';
 import TechBadge from '../ui/TechBadge.astro';
@@ -22,24 +23,32 @@ const gamesHref = `${base}/games`;
   <section class="hero section">
     <div class="container">
       <div class="hero-inner">
-        <div class="hero-meta reveal">
+        <div class="hero-meta rise">
           <a href={gamesHref} class="hero-back">{ts.backToGames}</a>
           <span class="hero-slash">/</span>
           <span class="hero-category section-label">{ts.category}</span>
         </div>
-        <div class="hero-title-row reveal reveal-delay-1">
+        <div class="hero-title-row rise reveal-delay-1">
           <div class="hero-logo">
-            <img src="/images/games/impostor/impostor-logo-square.png" alt="Impostor" width="64" height="64" />
+            <Media
+              src="/images/games/impostor/impostor-logo-square.png"
+              alt="Impostor"
+              width={64}
+              height={64}
+              widths={[64, 128, 192]}
+              sizes="64px"
+              loading="eager"
+            />
           </div>
           <h1 class="hero-title">{game.name}</h1>
         </div>
-        <p class="hero-tagline reveal reveal-delay-2">{tc.tagline}</p>
-        <div class="hero-badges reveal reveal-delay-3">
+        <p class="hero-tagline rise reveal-delay-2">{tc.tagline}</p>
+        <div class="hero-badges rise reveal-delay-3">
           <span class="badge-meta">👥 {game.players}</span>
           <span class="badge-meta">⏱ {game.playTime}</span>
         </div>
-        <p class="hero-desc reveal reveal-delay-3">{tc.description}</p>
-        <div class="hero-actions reveal reveal-delay-4">
+        <p class="hero-desc rise reveal-delay-3">{tc.description}</p>
+        <div class="hero-actions rise reveal-delay-4">
           <Button href={game.demoUrl} variant="primary" size="lg" target="_blank" rel="noopener noreferrer">
             {ts.ctaPlayNow}
           </Button>
@@ -54,16 +63,18 @@ const gamesHref = `${base}/games`;
   </section>
 
   <!-- Featured Screenshot -->
-  <div class="featured-screenshot-wrap reveal">
+  <div class="featured-screenshot-wrap rise">
     <div class="container">
       <div class="featured-screenshot">
-        <img
+        <Media
           src="/images/games/impostor/imp-home.png"
           alt={`${game.name} — Tela inicial`}
-          width="1200"
-          height="675"
-          loading="eager"
-          data-lightbox
+          width={1200}
+          height={675}
+          zoomable
+          widths={[480, 720, 960, 1200, 1600]}
+          sizes="(min-width: 1248px) 1200px, 100vw"
+          priority
         />
       </div>
     </div>
@@ -158,7 +169,15 @@ const gamesHref = `${base}/games`;
         {ts.screenshots.map((shot, i) => (
           <div class={`screenshot-card reveal reveal-delay-${(i % 3) + 1}`}>
             <div class="screenshot-img">
-              <img src={shot.src} alt={shot.caption} loading="lazy" width="400" height="720" data-lightbox />
+              <Media
+                src={shot.src}
+                alt={shot.caption}
+                width={400}
+                height={720}
+                zoomable
+                widths={[360, 480, 720, 960]}
+                sizes="(min-width: 900px) 390px, (min-width: 560px) 50vw, 100vw"
+              />
             </div>
             <p class="screenshot-caption">{shot.caption}</p>
           </div>

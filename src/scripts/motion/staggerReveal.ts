@@ -1,5 +1,7 @@
 // Reveals the direct children of every `[data-stagger]` grid in sequence, in DOM order,
 // as they scroll into view. Items entering together are staggered among themselves.
+// Items already on screen are left alone: hiding them until this script runs would
+// delay the LCP and blink content the visitor is reading.
 import { gsap, ScrollTrigger, registerScrollMotion } from './scrollMotion';
 
 const OFFSET_Y = 32;
@@ -12,7 +14,9 @@ function readSeconds(token: string): number {
 }
 
 registerScrollMotion('main', (root) => {
-  const items = root.querySelectorAll<HTMLElement>('[data-stagger] > *');
+  const items = [...root.querySelectorAll<HTMLElement>('[data-stagger] > *')].filter(
+    (item) => item.getBoundingClientRect().top >= window.innerHeight
+  );
   if (items.length === 0) return;
 
   const duration = readSeconds('--duration-reveal');
@@ -20,7 +24,6 @@ registerScrollMotion('main', (root) => {
 
   // CSS transitions on the cards would fight the tween, so they are off until it ends.
   gsap.set(items, { opacity: 0, y: OFFSET_Y, transition: 'none' });
-  root.querySelectorAll('[data-stagger]').forEach((grid) => grid.setAttribute('data-stagger-ready', ''));
 
   ScrollTrigger.batch(items, {
     start: START,

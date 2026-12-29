@@ -109,6 +109,7 @@ const enURL = locale === 'en' ? canonicalURL : alternateURL;
       <button class="lightbox-close" aria-label="Fechar imagem ampliada">&times;</button>
       <button class="lightbox-nav lightbox-prev" id="lightbox-prev" aria-label="Imagem anterior">&#8249;</button>
       <img class="lightbox-content" id="lightbox-content" alt="" />
+      <video class="lightbox-content" id="lightbox-video" muted loop playsinline hidden></video>
       <button class="lightbox-nav lightbox-next" id="lightbox-next" aria-label="Próxima imagem">&#8250;</button>
       <span class="lightbox-counter" id="lightbox-counter"></span>
     </div>
@@ -117,13 +118,14 @@ const enURL = locale === 'en' ? canonicalURL : alternateURL;
       import '../../scripts/scrollRestoration';
       import '../../scripts/scrollReveal';
       import '../../scripts/lightbox';
+      import '../../scripts/videoAutoplay';
       import '../../scripts/magneticHover';
     </script>
   </body>
 </html>
 
 <style is:global>
-  img[data-lightbox] {
+  [data-lightbox] {
     cursor: zoom-in;
   }
 
@@ -154,6 +156,10 @@ const enURL = locale === 'en' ? canonicalURL : alternateURL;
     border-radius: var(--radius-md);
     box-shadow: 0 8px 60px rgba(0, 0, 0, 0.6);
     cursor: zoom-out;
+  }
+
+  .lightbox-content[hidden] {
+    display: none;
   }
 
   .lightbox-close {

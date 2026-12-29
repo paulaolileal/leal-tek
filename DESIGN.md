@@ -24,6 +24,10 @@ Decidido na auditoria de performance (2026-12-29). Fontes via `@fontsource` com 
 
 `heroIntro.ts` orquestra headline (por palavra, com máscara, via `SplitText`), textos, CTAs, stats e cards; os loops de flutuação começam quando a entrada termina. Todo movimento do hero é do GSAP (nada de `@keyframes` disputando `transform`); sob reduced-motion o hero é totalmente estático.
 
+## Imagens responsivas e vídeo no lugar de GIF
+
+Decidido em 2026-12-29 para o LCP mobile. `astro:assets` (sharp) gera WebP responsivo a partir de `src/assets/images/`; GIFs viraram MP4 H.264 com poster (um só formato: suportado em todos os navegadores). Conteúdo acima da dobra nunca fica oculto esperando JS: heros usam `.rise` (só transform) e o stagger só anima o que está abaixo da dobra. Convenções em `CLAUDE.md` ("Imagens e vídeos").
+
 ## Identidade visual: dark/gold, Barlow Condensed + Mulish
 
 Paleta e tipografia já em uso em `src/styles/global.css` (gold `#C8973A`/`#E0B05A`, dark `#0C0D0F`/`#111316`, display Barlow Condensed, body Mulish, mono JetBrains Mono). O redesign visual/motion em andamento aprofunda essa identidade (grain texture, gradiente mesh dourado, microinterações) em vez de substituí-la.

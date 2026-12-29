@@ -3,7 +3,7 @@
 // Each target maps to a `LabProject`/`Product`/`Game` id in src/data/*.ts.
 // `capture.mjs` visits `baseUrl + path` for every entry in `pages`, runs any
 // extra `steps`, then screenshots at each viewport in viewports.mjs. Output
-// goes to public/images/<id>/<prefix>-<name>-<viewport>.png — update the
+// goes to src/assets/images/<id>/<prefix>-<name>-<viewport>.png — update the
 // `screenshots` array in src/data/*.ts to point at new files if you rename
 // or add entries here.
 //
@@ -19,13 +19,13 @@
 //   { waitForSelector: 'css selector' }
 //   { waitForTimeout: ms }
 //
-// A `pages` entry with `gif: true` records a scrolling GIF instead of a
+// A `pages` entry with `video: true` records a scrolling MP4 instead of a
 // static screenshot (top to bottom, smooth-scrolled) — output goes to the
-// same <prefix>-<name>-<viewport>.gif naming, via gif.mjs. Use it for pages
-// long enough that a single viewport-tall screenshot doesn't show the
-// content. `gif: { width, fps, maxColors, scrollFraction, scrollPauseMs,
-// startPauseMs, endPauseMs }` overrides gif.mjs's defaults (tuned for a
-// slow, readable scroll) per shot.
+// same <prefix>-<name>-<viewport>.mp4 naming, plus a -poster.jpg, via
+// video.mjs. Use it for pages long enough that a single viewport-tall
+// screenshot doesn't show the content. `video: { maxWidth, fps, crf,
+// scrollFraction, scrollPauseMs, startPauseMs, endPauseMs }` overrides
+// video.mjs's defaults (tuned for a slow, readable scroll) per shot.
 //
 // Search screens usually need a `fill` (+ `press: { key: 'Enter' }` if the
 // results only load after submitting, not just on keystroke) so the print
@@ -148,16 +148,16 @@ export const targets = [
     baseUrl: 'https://syncr.lealtek.com',
     requiresAuth: true,
     pages: [
-      { name: 'home', path: '/', gif: true },
+      { name: 'home', path: '/', video: true },
       { name: 'crates', path: '/crates' },
-      { name: 'watchlist', path: '/crates/watchlist', gif: true },
-      { name: 'planner', path: '/planner', gif: true },
+      { name: 'watchlist', path: '/crates/watchlist', video: true },
+      { name: 'planner', path: '/planner', video: true },
       {
         // Results only load after the search form is submitted (it's driven
         // by a `?q=` URL param), so fill + Enter, then wait for the fetch.
         name: 'busca',
         path: '/search',
-        gif: true,
+        video: true,
         steps: [
           {
             fill: {
@@ -174,7 +174,7 @@ export const targets = [
           { waitForTimeout: 1200 },
         ],
       },
-      { name: 'configuracoes', path: '/settings', gif: true },
+      { name: 'configuracoes', path: '/settings', video: true },
     ],
   },
   {
@@ -193,8 +193,8 @@ export const targets = [
         path: '/team',
         steps: [{ click: 'a[href^="/pokemon/"]' }],
       },
-      { name: 'pokedex', path: '/pokedex', gif: true },
-      { name: 'shop', path: '/shop', gif: true },
+      { name: 'pokedex', path: '/pokedex', video: true },
+      { name: 'shop', path: '/shop', video: true },
       { name: 'center', path: '/center' },
       { name: 'missions', path: '/missions' },
       { name: 'pvp', path: '/pvp' },
@@ -229,21 +229,21 @@ export const targets = [
     requiresAuth: true,
     pages: [
       { name: 'login', path: '/login' },
-      { name: 'dashboard', path: '/dashboard', gif: true },
+      { name: 'dashboard', path: '/dashboard', video: true },
       {
         // DocCard has no href (click handler on the card), so open the
         // first card in the "Recentes" section instead of hardcoding a
         // document id.
         name: 'editor',
         path: '/dashboard',
-        gif: true,
+        video: true,
         steps: [{ click: 'section:nth-of-type(1) .grid > div:nth-child(1)' }],
       },
       {
         // The editor links to /review/$docId once opened.
         name: 'review',
         path: '/dashboard',
-        gif: true,
+        video: true,
         steps: [
           { click: 'section:nth-of-type(1) .grid > div:nth-child(1)' },
           { click: 'a[href^="/review/"]' },
@@ -265,7 +265,7 @@ export const targets = [
       {
         name: 'categories',
         path: '/',
-        gif: true,
+        video: true,
         steps: [{ click: '#btn-start' }, { click: '#btn-settings' }],
       },
       {

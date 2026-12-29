@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Captures desktop + mobile screenshots for the targets in targets.mjs and
-// writes them to public/images/<target.id>/. See targets.mjs for the config
+// writes them to src/assets/images/<target.id>/. See targets.mjs for the config
 // format and scripts/screenshots/README.md for usage.
 //
 // Usage:
@@ -22,11 +22,11 @@ import { targets } from './targets.mjs';
 import { VIEWPORTS } from './viewports.mjs';
 import { loadKnownUrls, rememberUrl } from './knownUrls.mjs';
 import { runStep, hideToasts } from './pageSteps.mjs';
-import { captureGifShot } from './gif.mjs';
+import { captureVideoShot } from './video.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const authDir = path.join(__dirname, '.auth');
-const publicImagesDir = path.join(__dirname, '..', '..', 'public', 'images');
+const imagesDir = path.join(__dirname, '..', '..', 'src', 'assets', 'images');
 
 async function captureTarget(browser, target) {
   console.log(`\n=== ${target.name} (${target.id}) ===`);
@@ -44,7 +44,7 @@ async function captureTarget(browser, target) {
     storageState = authPath;
   }
 
-  const outDir = path.join(publicImagesDir, target.id);
+  const outDir = path.join(imagesDir, target.id);
   fs.mkdirSync(outDir, { recursive: true });
 
   for (const [viewportKey, viewport] of Object.entries(VIEWPORTS)) {
@@ -60,13 +60,13 @@ async function captureTarget(browser, target) {
       }
 
       try {
-        if (shot.gif) {
-          // Scrolling GIFs need their own recordVideo-enabled context (that
+        if (shot.video) {
+          // Scrolling videos need their own recordVideo-enabled context (that
           // option can't be added to one already open), so this delegates
-          // the whole navigate→steps→scroll→convert flow to gif.mjs instead
+          // the whole navigate→steps→scroll→convert flow to video.mjs instead
           // of reusing the shared `page` below.
-          const fileName = `${target.prefix ?? target.id}-${shot.name}-${viewportKey}.gif`;
-          await captureGifShot({ browser, target, shot, viewport, storageState, outDir, fileName });
+          const fileName = `${target.prefix ?? target.id}-${shot.name}-${viewportKey}.mp4`;
+          await captureVideoShot({ browser, target, shot, viewport, storageState, outDir, fileName });
           console.log(`  ok: ${fileName}`);
           continue;
         }

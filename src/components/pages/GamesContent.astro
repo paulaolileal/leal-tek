@@ -13,7 +13,7 @@ const tg = t.games;
 <BaseLayout title={tg.meta.title} description={tg.meta.description}>
   <section class="hero section">
     <div class="container">
-      <div class="hero-inner reveal">
+      <div class="hero-inner rise">
         <span class="section-label">{tg.label}</span>
         <span class="gold-line"></span>
         <h1>{tg.heading}</h1>
@@ -27,7 +27,7 @@ const tg = t.games;
       <div class="games-grid" data-stagger>
         {games.map((game, i) => (
           <div class="game-cell">
-            <GameCard game={game} wide={i === 0} />
+            <GameCard game={game} wide={i === 0} priority={i === 0} />
           </div>
         ))}
       </div>

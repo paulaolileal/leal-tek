@@ -6,6 +6,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Changed
+
+- Images are optimized at build time (`astro:assets`): responsive WebP, lazy loading below the fold, and they now live in `src/assets/images/`. The animated GIFs became MP4 videos with a poster, played only near the viewport and not under `prefers-reduced-motion`; the lightbox handles videos and the screenshot tool now records MP4.
+- Content already on screen no longer waits for JavaScript to appear: page heroes slide in with CSS and the card stagger only animates what is below the fold, cutting mobile LCP.
+
 ### Added
 
 - Visual polish: subtle film grain over the dark theme background, a discreet gold gradient mesh behind the home hero (both themes), and magnetic hover on primary/secondary buttons and product, game, lab and blog cards (fine pointers only, disabled under `prefers-reduced-motion`).

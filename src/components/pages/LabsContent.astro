@@ -1,4 +1,5 @@
 ---
+import Media from '../ui/Media.astro';
 import BaseLayout from '../layout/BaseLayout.astro';
 import Badge from '../ui/Badge.astro';
 import TechBadge from '../ui/TechBadge.astro';
@@ -40,7 +41,7 @@ const enrichedLabs = labProjects.map((project, i) => {
 <BaseLayout title={tl.meta.title} description={tl.meta.description}>
   <section class="hero section">
     <div class="container">
-      <div class="hero-inner reveal">
+      <div class="hero-inner rise">
         <span class="section-label">{tl.label}</span>
         <span class="gold-line"></span>
         <h1>{tl.heading1}<br />{tl.heading2}</h1>
@@ -63,7 +64,14 @@ const enrichedLabs = labProjects.map((project, i) => {
                 </div>
                 {project.logo && (
                   <div class="card-logo">
-                    <img src={project.logo} alt={project.name} width="40" height="40" loading="lazy" />
+                    <Media
+                      src={project.logo}
+                      alt={project.name}
+                      width={40}
+                      height={40}
+                      widths={[40, 80, 120]}
+                      sizes="40px"
+                    />
                   </div>
                 )}
                 <h3 class="project-name">{project.name}</h3>

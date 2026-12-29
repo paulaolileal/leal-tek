@@ -1,11 +1,11 @@
 // Shared page-interaction helpers used by both capture.mjs (static
-// screenshots) and gif.mjs (scrolling GIFs) — kept in one place so the
+// screenshots) and video.mjs (scrolling videos) — kept in one place so the
 // `steps` vocabulary documented in targets.mjs behaves identically for
 // both capture modes.
 
 // All the lab apps use shadcn/ui's Sonner for toasts (PWA "works offline"
 // notices, save confirmations, etc.) — transient UI that has no business in
-// a documentation screenshot/GIF. Hidden via CSS (not dismissed) so it
+// a documentation screenshot/video. Hidden via CSS (not dismissed) so it
 // doesn't matter whether a toast fires before or after this runs.
 const HIDE_TOASTS_CSS = '[data-sonner-toaster] { display: none !important; }';
 

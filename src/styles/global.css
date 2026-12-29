@@ -216,17 +216,21 @@ code, pre {
 .reveal-delay-3 { transition-delay: calc(var(--reveal-stagger) * 3); }
 .reveal-delay-4 { transition-delay: calc(var(--reveal-stagger) * 4); }
 
-/* ── Staggered Grid Reveal ────────────────────────────────── */
-/* Hides grid items until staggerReveal.ts takes over, so they do not flash before
-   animating. The animation expires on its own if the script never arrives. */
+/* ── Above-the-fold entrance ──────────────────────────────── */
+/* Slide only: hiding with opacity, or waiting for JS, would delay the LCP. */
 @media (prefers-reduced-motion: no-preference) {
-  [data-stagger]:not([data-stagger-ready]) > * {
-    animation: stagger-prehide 4s step-end;
+  .rise {
+    animation: rise var(--duration-reveal) var(--ease-standard) backwards;
   }
+
+  .rise.reveal-delay-1 { animation-delay: var(--reveal-stagger); }
+  .rise.reveal-delay-2 { animation-delay: calc(var(--reveal-stagger) * 2); }
+  .rise.reveal-delay-3 { animation-delay: calc(var(--reveal-stagger) * 3); }
+  .rise.reveal-delay-4 { animation-delay: calc(var(--reveal-stagger) * 4); }
 }
 
-@keyframes stagger-prehide {
-  from { opacity: 0; }
+@keyframes rise {
+  from { transform: translateY(24px); }
 }
 
 /* ── Reduced Motion ───────────────────────────────────────── */

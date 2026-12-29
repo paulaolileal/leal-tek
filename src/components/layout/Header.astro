@@ -1,4 +1,5 @@
 ---
+import Media from '../ui/Media.astro';
 import { getTranslations } from '../../i18n/utils';
 import type { Locale } from '../../i18n/translations';
 
@@ -38,8 +39,26 @@ const persistKey = `header-${locale}-${showLangSwitcher}`;
 >
   <div class="container header-inner">
     <a href={homeHref} class="logo" aria-label="LealTEK Home">
-      <img src="/images/logo-completa.png" alt="LealTEK" class="logo-full" width="140" height="44" />
-      <img src="/images/logo-quadrada.png" alt="LealTEK" class="logo-square" width="40" height="40" />
+      <Media
+        src="/images/logo-completa.png"
+        alt="LealTEK"
+        class="logo-full"
+        width={140}
+        height={44}
+        widths={[140, 280]}
+        sizes="140px"
+        loading="eager"
+      />
+      <Media
+        src="/images/logo-quadrada.png"
+        alt="LealTEK"
+        class="logo-square"
+        width={40}
+        height={40}
+        widths={[40, 80]}
+        sizes="40px"
+        loading="eager"
+      />
     </a>
 
     <nav class="nav-desktop" aria-label="Main navigation">

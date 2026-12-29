@@ -25,9 +25,11 @@ npm run screenshots:login -- <id>  # salva sessão logada de um lab (necessário
 ## Project Structure
 ```
 src/
+  assets/
+    images/   imagens e vídeos otimizados pelo Astro (ver Imagens e vídeos)
   components/
     layout/   BaseLayout, Header, Footer
-    ui/       Button, Badge, TechBadge
+    ui/       Button, Badge, TechBadge, Media
     sections/ ProductCard, GameCard, BlogPostCard
     pages/    *Content.astro (conteúdo completo de cada página — ver i18n abaixo)
   content/
@@ -40,8 +42,9 @@ src/
   i18n/
     translations.ts  (strings PT/EN — type Locale = 'pt' | 'en')
     utils.ts         (getTranslations(locale) helper)
-  scripts/   (client-side: header, lightbox, magneticHover, scrollReveal, scrollRestoration, motion/{scrollMotion,staggerReveal,featureStory,heroIntro})
+  scripts/   (client-side: header, lightbox, videoAutoplay, magneticHover, scrollReveal, scrollRestoration, motion/{scrollMotion,staggerReveal,featureStory,heroIntro})
   utils/
+    assets.ts     (resolve '/images/...' para src/assets)
     techIcons.ts  (getTechIconClass(tech) → Devicons CSS class string or null)
   pages/
     home, about, now, contact, labs, games  (thin wrappers → *Content)
@@ -88,7 +91,7 @@ O campo `translations.*.labsContent` é um objeto keyed por `lab.id` com `{ tagl
 - `.section-label` — texto uppercase monospace dourado (usado antes de headings de seção)
 - `.gold-line` — linha decorativa dourada 48px × 2px (usada entre `.section-label` e o `<h2>`)
 - `.gold` — aplica `color: var(--gold-primary)`
-- `.reveal` — elemento começa invisível (`opacity: 0`, `translateY(24px)`) e anima para visível ao entrar no viewport; `src/scripts/scrollReveal.ts` registra um `IntersectionObserver` que adiciona `.visible` à classe; adicionar `.reveal-delay-1` a `.reveal-delay-4` para staggers. Vale para blocos isolados (hero, cabeçalhos, CTA); grids de cards usam `data-stagger` (ver Motion)
+- `.reveal` — elemento começa invisível (`opacity: 0`, `translateY(24px)`) e anima para visível ao entrar no viewport; `src/scripts/scrollReveal.ts` registra um `IntersectionObserver` que adiciona `.visible` à classe; adicionar `.reveal-delay-1` a `.reveal-delay-4` para staggers. Vale para blocos isolados abaixo da dobra (cabeçalhos, CTA; nos heros use `.rise`, ver Imagens e vídeos); grids de cards usam `data-stagger` (ver Motion)
 
 ### Polish visual
 - **Grain**: `--grain-image` no `background-image` do `body` (só dark; `none` no light).
@@ -96,7 +99,19 @@ O campo `translations.*.labsContent` é um objeto keyed por `lab.id` com `{ tagl
 - **Hover magnético**: atributo `data-magnetic` (`src/scripts/magneticHover.ts`, delegado no `document`). Já aplicado nos botões `primary`/`secondary` e nos cards. Usa a propriedade `translate`, então compõe com `transform`; inclua `translate` no `transition` do elemento (ou use `all`).
 
 ### Lightbox de imagens (BaseLayout)
-Qualquer `<img>` com o atributo `data-lightbox` fica clicável e abre em um overlay fullscreen (fecha com clique fora, no `×` ou `Esc`). Markup e estilos vivem em `BaseLayout.astro` e o script em `src/scripts/lightbox.ts` — não duplicar por página. Usado nos prints de jogos e produtos (`.featured-screenshot img`, `.screenshot-img img`, screenshots do MindCircle); não usar em logos/ícones pequenos.
+Qualquer elemento com o atributo `data-lightbox` (imagem ou vídeo; no `Media`, a prop `zoomable`) fica clicável e abre em um overlay fullscreen (fecha com clique fora, no `×` ou `Esc`). Markup e estilos vivem em `BaseLayout.astro` e o script em `src/scripts/lightbox.ts` — não duplicar por página. Usado nos prints de jogos e produtos (`.featured-screenshot img`, `.screenshot-img img`, screenshots do MindCircle); não usar em logos/ícones pequenos.
+
+## Imagens e vídeos
+
+Imagens de conteúdo ficam em `src/assets/images/` e são renderizadas sempre por `components/ui/Media.astro`, nunca com `<img src="/images/...">`. Dados e traduções continuam usando o caminho `/images/<...>`, que `src/utils/assets.ts` resolve para o arquivo (caminho inexistente quebra o build). O Astro gera WebP responsivo no build.
+
+- `widths` + `sizes`: informar de acordo com o tamanho real do slot no layout.
+- `priority`: só no maior elemento acima da dobra (LCP). O padrão é `loading="lazy"`; use `loading="eager"` em logos do topo.
+- `zoomable`: abre no lightbox (versão de até 1600px).
+- Animações são **MP4**, não GIF, sempre com `<nome>-poster.jpg` ao lado. `Media` renderiza `.mp4` como `<video>` mudo em loop; `src/scripts/videoAutoplay.ts` só baixa e toca perto da viewport e não toca sob reduced-motion. CSS que mira `img` num contêiner de screenshot precisa mirar `video` também.
+- `public/` guarda só o que precisa de URL fixa (favicon, ícones de `tools/`, logos originais).
+
+**LCP:** o que está acima da dobra não pode depender de JS nem começar com `opacity: 0`. Use `.rise` (só desliza, via CSS) nos heros, não `.reveal`.
 
 ## Motion e navegação client-side
 
@@ -105,7 +120,7 @@ Qualquer `<img>` com o atributo `data-lightbox` fica clicável e abre em um over
 - **Scripts**: rodam uma única vez por sessão. Inicialize elementos da página em `astro:page-load`, limpe em `astro:before-swap` e prefira `<script>` processado (não `is:inline`).
 - **Header/Footer**: persistidos via `transition:persist` (chave por locale). O `src/scripts/header.ts` copia `class`/`href` dos links do Header novo; conteúdo do Header/Footer que varie por página precisa entrar nessa sincronização ou na chave.
 - **GSAP**: usar sempre `registerScrollMotion(seletorRaiz, setup)` de `src/scripts/motion/scrollMotion.ts`, no `<script>` da página — cuida do registro do ScrollTrigger, do revert entre páginas e do reduced-motion. Nunca importar no `BaseLayout`. O setup roda assim que o script carrega (sem esperar imagens) e a cada `astro:page-load`. O script continua carregado nas páginas seguintes, então o seletor raiz precisa ser exclusivo da página (`.hero` é compartilhado; a home usa `[data-home-hero]`).
-- **Grids de cards**: para revelar em sequência, marque o contêiner com `data-stagger` (não use `.reveal` nos itens) e importe `src/scripts/motion/staggerReveal.ts` no `<script>` da página. Os itens são os filhos diretos. O CSS de pré-ocultação fica em `global.css`.
+- **Grids de cards**: para revelar em sequência, marque o contêiner com `data-stagger` (não use `.reveal` nos itens) e importe `src/scripts/motion/staggerReveal.ts` no `<script>` da página. Os itens são os filhos diretos. Só os itens abaixo da dobra no carregamento são ocultados e animados; os já visíveis ficam como estão.
 - **Storytelling com "pin"**: usar `position: sticky` + ScrollTrigger só para destaque/progresso (`motion/featureStory.ts`, seção de features do MindCircle); nada de `pin`/scroll-jacking.
 - **Bento grids**: variar o tamanho das células por `grid-column`, sem `order` nem `grid-auto-flow: dense` — a ordem do DOM é a ordem de leitura.
 - **Hero da home**: timeline de entrada + float loops em `src/scripts/motion/heroIntro.ts`. Elementos com `data-intro` ficam ocultos até o script assumir (com fallback CSS de 3s); um elemento novo do hero que entre na timeline precisa estar dentro de um `data-intro`. Exceção: `.hero-sub` é o elemento de LCP e nunca é ocultado (só desliza por CSS). Não animar `transform` por CSS em elementos que o GSAP move.
@@ -163,7 +178,7 @@ Conteúdo markdown aqui...
 
 ## Screenshot Tool
 
-`scripts/screenshots/` automatiza a captura de prints (desktop + mobile) dos labs publicados via Playwright, salvando direto em `public/images/<id>/` na convenção `<prefix>-<name>-<viewport>.png`. Apps com login usam sessão salva (`npm run screenshots:login -- <id>`, uma vez), reaproveitada nas capturas seguintes. Config dos alvos (URL, rotas, passos de navegação) em `scripts/screenshots/targets.mjs`. Páginas longas podem gerar um GIF com scroll no lugar do print estático (`gif: true` na entrada de `pages`, via `gif.mjs` + `ffmpeg-static`) — mesma convenção de nome, extensão `.gif`. Detalhes completos em `scripts/screenshots/README.md`.
+`scripts/screenshots/` automatiza a captura de prints (desktop + mobile) dos labs publicados via Playwright, salvando direto em `src/assets/images/<id>/` na convenção `<prefix>-<name>-<viewport>.png`. Apps com login usam sessão salva (`npm run screenshots:login -- <id>`, uma vez), reaproveitada nas capturas seguintes. Config dos alvos (URL, rotas, passos de navegação) em `scripts/screenshots/targets.mjs`. Páginas longas podem gerar um vídeo MP4 com scroll (mais o poster) no lugar do print estático (`video: true` na entrada de `pages`, via `video.mjs` + `ffmpeg-static`). Detalhes completos em `scripts/screenshots/README.md`.
 
 ## Deploy (Coolify)
 - Build pack: Railpack (autodetecta, `npm run build`, serve `dist/` estático via Caddy)

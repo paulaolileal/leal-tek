@@ -1,4 +1,5 @@
 ---
+import Media from '../ui/Media.astro';
 import BaseLayout from '../layout/BaseLayout.astro';
 import Button from '../ui/Button.astro';
 import Badge from '../ui/Badge.astro';
@@ -28,22 +29,30 @@ const techStack = [
   <section class="hero section">
     <div class="container">
       <div class="hero-inner">
-        <div class="hero-meta reveal">
+        <div class="hero-meta rise">
           <a href={labsHref} class="hero-back">{ts.backToLabs}</a>
           <span class="hero-slash">/</span>
           <Badge variant="status-complete">{ts.statusComplete}</Badge>
           <span class="hero-slash">/</span>
           <span class="hero-category section-label">{ts.category}</span>
         </div>
-        <div class="hero-title-row reveal reveal-delay-1">
+        <div class="hero-title-row rise reveal-delay-1">
           <div class="hero-logo">
-            <img src="/images/home-stock/hs-logo.png" alt="Home Stock" width="64" height="64" />
+            <Media
+              src="/images/home-stock/hs-logo.png"
+              alt="Home Stock"
+              width={64}
+              height={64}
+              widths={[64, 128, 192]}
+              sizes="64px"
+              loading="eager"
+            />
           </div>
           <h1 class="hero-title">Home Stock</h1>
         </div>
-        <p class="hero-tagline reveal reveal-delay-2">{ts.tagline}</p>
-        <p class="hero-desc reveal reveal-delay-3">{ts.description}</p>
-        <div class="hero-actions reveal reveal-delay-4">
+        <p class="hero-tagline rise reveal-delay-2">{ts.tagline}</p>
+        <p class="hero-desc rise reveal-delay-3">{ts.description}</p>
+        <div class="hero-actions rise reveal-delay-4">
           <Button href={demoUrl} variant="primary" size="lg" target="_blank" rel="noopener noreferrer">
             {ts.ctaBtnDemo}
           </Button>
@@ -56,16 +65,18 @@ const techStack = [
   </section>
 
   <!-- Featured Screenshot -->
-  <div class="featured-screenshot-wrap reveal">
+  <div class="featured-screenshot-wrap rise">
     <div class="container">
       <div class="featured-screenshot">
-        <img
+        <Media
           src="/images/home-stock/hs-inventario-desktop.png"
           alt="Home Stock — Inventário"
-          width="1200"
-          height="675"
-          loading="eager"
-          data-lightbox
+          width={1200}
+          height={675}
+          zoomable
+          widths={[480, 720, 960, 1200, 1600]}
+          sizes="(min-width: 1248px) 1200px, 100vw"
+          priority
         />
       </div>
     </div>
@@ -123,13 +134,14 @@ const techStack = [
         {ts.screenshots.map((shot, i) => (
           <div class={`screenshot-card reveal reveal-delay-${(i % 3) + 1}`}>
             <div class="screenshot-img">
-              <img
+              <Media
                 src={shot.src}
                 alt={shot.caption}
-                loading="lazy"
-                width="640"
-                height="400"
-                data-lightbox
+                width={640}
+                height={400}
+                zoomable
+                widths={[360, 480, 720, 960]}
+                sizes="(min-width: 900px) 390px, (min-width: 560px) 50vw, 100vw"
               />
             </div>
             <p class="screenshot-caption">{shot.caption}</p>

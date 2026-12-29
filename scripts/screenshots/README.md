@@ -8,8 +8,10 @@ date: 2026-08-28
 
 Captures desktop + mobile screenshots of the published lab apps
 (`*.lealtek.com`) with Playwright and writes them straight into
-`public/images/<id>/`, following the naming convention already used by
-`src/data/labs.ts`: `<prefix>-<name>-<desktop|mobile>.png`.
+`src/assets/images/<id>/`, following the naming convention already used by
+`src/data/labs.ts`: `<prefix>-<name>-<desktop|mobile>.png`. The site refers to these
+files as `/images/<id>/<file>`; Astro optimizes them at build time (see
+`src/utils/assets.ts`).
 
 ## First-time setup
 
@@ -45,7 +47,7 @@ Chromium is already installed via `npx playwright install chromium`
    npm run screenshots -- splitout   # one target from targets.mjs
    npm run screenshots               # all targets in targets.mjs
    ```
-   Output lands in `public/images/<id>/`, overwriting existing files with
+   Output lands in `src/assets/images/<id>/`, overwriting existing files with
    the same name — re-run any time the app's UI changes to refresh the
    site's screenshots.
 
@@ -68,33 +70,33 @@ runs optional `steps` (click/wait), then screenshots at every viewport in
 `viewports.mjs`. See the comments at the top of `targets.mjs` for the full
 steps vocabulary.
 
-### Scrolling GIFs for long pages
+### Scrolling videos for long pages
 
 A page too tall for a single viewport-height screenshot to show its content
-can capture a scrolling GIF instead — add `gif: true` to that `pages` entry:
+can capture a scrolling video instead — add `video: true` to that `pages` entry:
 
 ```js
-{ name: 'dashboard', path: '/dashboard', gif: true }
+{ name: 'dashboard', path: '/dashboard', video: true }
 ```
 
 This records the page (via Playwright's video capture) while it's
-smooth-scrolled from top to bottom, then converts it to an optimized GIF
-with ffmpeg (`gif.mjs`, using `ffmpeg-static` — no system ffmpeg install
-needed). Output follows the same naming as screenshots, just
-`<prefix>-<name>-<viewport>.gif` instead of `.png`.
+smooth-scrolled from top to bottom, then encodes it as H.264 MP4 with ffmpeg
+(`video.mjs`, using `ffmpeg-static` — no system ffmpeg install needed).
+Output is `<prefix>-<name>-<viewport>.mp4` plus
+`<prefix>-<name>-<viewport>-poster.jpg` (first frame), both required by the
+site: the poster is what shows before playback and under reduced motion.
 
-Defaults (`GIF_DEFAULTS` in `gif.mjs`) are tuned for readability first (slow,
-deliberate scroll with a dwell pause at the top, each step and the end) and
-file size second — 640px wide, 6fps, 96-color palette. Override per shot when
-a screen needs more fidelity, or a faster/slower pace:
+Defaults (`VIDEO_DEFAULTS` in `video.mjs`) are tuned for readability first
+(slow, deliberate scroll with a dwell pause at the top, each step and the
+end). Override per shot when a screen needs more fidelity or another pace:
 
 ```js
-{ name: 'dashboard', path: '/dashboard', gif: { width: 960, fps: 10 } }
+{ name: 'dashboard', path: '/dashboard', video: { crf: 24, scrollPauseMs: 600 } }
 ```
 
-Add the resulting `.gif` path to the lab's `screenshots` array in
-`src/data/*.ts` same as any `.png` — the screenshot grids just render
-whatever's in that array as an `<img>`, GIF included.
+Add the resulting `/images/<id>/<name>.mp4` path to the data or translation
+entry same as any `.png` — the `Media` component renders `.mp4` as a looping,
+muted video and everything else as a responsive image.
 
 Omit `requiresAuth` (or set it to `false`) for apps with no login/session —
 e.g. Impostor and Stop! Adedanha are fully offline, single-page games where

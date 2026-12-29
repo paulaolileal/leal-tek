@@ -1,0 +1,74 @@
+---
+// Optimized screenshot/logo: a responsive WebP <img>, or a looping <video> for
+// `.mp4` sources. Extra attributes (class, loading, width, scope ids) go to the element.
+import { getImage } from 'astro:assets';
+import type { HTMLAttributes } from 'astro/types';
+import { isVideoPath, resolveImage, resolveVideo } from '../../utils/assets';
+
+interface Props extends Omit<HTMLAttributes<'img'>, 'src' | 'alt' | 'width' | 'height'> {
+  src: string;
+  alt: string;
+  /** Candidate widths in pixels; values above the original size are capped. */
+  widths: number[];
+  sizes?: string;
+  width?: number;
+  height?: number;
+  /** For the largest above-the-fold element: loads eagerly and first. */
+  priority?: boolean;
+  /** Opens in the fullscreen lightbox on click. */
+  zoomable?: boolean;
+}
+
+const ZOOM_MAX_WIDTH = 1600;
+
+const { src, alt, widths, sizes, width, height, priority = false, zoomable = false, loading = 'lazy', ...attrs } = Astro.props;
+
+const video = isVideoPath(src) ? resolveVideo(src) : null;
+const source = video ? video.poster : resolveImage(src);
+
+const candidates = [...new Set(widths.map((w) => Math.min(w, source.width)))].sort((a, b) => a - b);
+const largest = candidates[candidates.length - 1];
+
+const image = video ? null : await getImage({ src: source, widths: candidates, width: largest, format: 'webp' });
+const poster = video ? (await getImage({ src: source, width: largest, format: 'webp' })).src : undefined;
+const zoomSrc = zoomable && !video
+  ? (await getImage({ src: source, width: Math.min(source.width, ZOOM_MAX_WIDTH), format: 'webp' })).src
+  : undefined;
+
+// Without explicit dimensions, the intrinsic ratio still reserves the space.
+const boxWidth = width ?? largest;
+const boxHeight = height ?? Math.round((boxWidth * source.height) / source.width);
+---
+
+{video ? (
+  <video
+    {...(attrs as HTMLAttributes<'video'>)}
+    src={video.url}
+    width={boxWidth}
+    height={boxHeight}
+    poster={priority ? poster : undefined}
+    data-poster={priority ? undefined : poster}
+    preload="none"
+    muted
+    loop
+    playsinline
+    aria-label={alt}
+    data-autoplay
+    data-lightbox={zoomable ? '' : undefined}
+  />
+) : (
+  <img
+    {...attrs}
+    loading={priority ? 'eager' : loading}
+    src={image!.src}
+    srcset={candidates.length > 1 ? image!.srcSet.attribute : undefined}
+    sizes={candidates.length > 1 ? sizes : undefined}
+    alt={alt}
+    width={boxWidth}
+    height={boxHeight}
+    fetchpriority={priority ? 'high' : undefined}
+    decoding="async"
+    data-lightbox={zoomable ? '' : undefined}
+    data-lightbox-src={zoomSrc}
+  />
+)}
