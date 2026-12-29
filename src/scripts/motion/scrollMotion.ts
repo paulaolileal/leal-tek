@@ -19,12 +19,18 @@ export function registerScrollMotion(
 ): void {
   let media: gsap.MatchMedia | undefined;
 
-  document.addEventListener('astro:page-load', () => {
+  const start = (): void => {
+    if (media) return;
     const root = document.querySelector<HTMLElement>(rootSelector);
     if (!root) return;
     media = gsap.matchMedia(root);
     media.add(MOTION_ALLOWED, () => setup(root));
-  });
+  };
+
+  // On the first load `astro:page-load` waits for every image, so start right away
+  // to keep above-the-fold content from staying hidden.
+  start();
+  document.addEventListener('astro:page-load', start);
 
   document.addEventListener('astro:before-swap', () => {
     media?.revert();
