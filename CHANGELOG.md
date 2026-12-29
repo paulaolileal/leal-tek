@@ -9,6 +9,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ### Added
 
 - Motion foundation: native page transitions via Astro's `<ClientRouter />` with a persisted Header/Footer, motion tokens in `global.css`, a `prefers-reduced-motion` fallback for scroll reveal and smooth scrolling, and GSAP + ScrollTrigger with a `registerScrollMotion` helper (loaded only by pages that import it). Page scripts moved to `src/scripts/` so they survive client-side navigation.
+- Scroll storytelling with GSAP ScrollTrigger: card grids (home, products, labs, games, blog, MindCircle, Myth) now reveal in sequence via `data-stagger`, and the MindCircle features section keeps its intro sticky while the current feature is highlighted and a progress bar fills. Both are skipped under `prefers-reduced-motion`.
+- Modular bento layouts for the products, labs, games and blog grids, keeping DOM order as reading order (`GameCard` gained a `wide` variant).
 
 ## [2026-12-29]
 

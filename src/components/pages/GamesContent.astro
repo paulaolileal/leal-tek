@@ -24,10 +24,10 @@ const tg = t.games;
 
   <section class="games-section section-sm">
     <div class="container">
-      <div class="games-grid">
+      <div class="games-grid" data-stagger>
         {games.map((game, i) => (
-          <div class={`reveal reveal-delay-${i + 1}`}>
-            <GameCard game={game} />
+          <div class="game-cell">
+            <GameCard game={game} wide={i === 0} />
           </div>
         ))}
       </div>
@@ -48,12 +48,19 @@ const tg = t.games;
   </section>
 </BaseLayout>
 
+<script>
+  import '../../scripts/motion/staggerReveal';
+</script>
+
 <style>
   .hero-inner { max-width: 600px; }
   .hero-inner h1 { margin-top: var(--space-sm); margin-bottom: var(--space-lg); }
   .hero-sub { font-size: 1.05rem; color: var(--text-secondary); line-height: 1.7; }
 
   .games-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-xl); }
+
+  .game-cell { display: grid; }
+  .game-cell:first-child { grid-column: 1 / -1; }
 
   @media (max-width: 768px) { .games-grid { grid-template-columns: 1fr; } }
 

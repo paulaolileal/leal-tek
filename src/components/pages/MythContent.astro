@@ -56,9 +56,9 @@ const longDescription = tp?.longDescription ?? product.longDescription;
         <h2>{tm.packagesHeading}</h2>
         <p class="section-sub">{tm.packagesSub}</p>
       </div>
-      <div class="packages-grid">
-        {mythPackages.map((pkg: MythPackage, i: number) => (
-          <div class={`package-card reveal reveal-delay-${(i % 4) + 1}`}>
+      <div class="packages-grid" data-stagger>
+        {mythPackages.map((pkg: MythPackage) => (
+          <div class="package-card">
             {pkg.logo && (
               <div class="pkg-logo">
                 <img src={pkg.logo} alt={pkg.name} width="32" height="32" loading="lazy" />
@@ -82,9 +82,9 @@ const longDescription = tp?.longDescription ?? product.longDescription;
         <span class="gold-line"></span>
         <h2>{tm.whyHeading}</h2>
       </div>
-      <div class="why-grid">
+      <div class="why-grid" data-stagger>
         {tm.whyPoints.map((point, i) => (
-          <div class={`why-card reveal reveal-delay-${i + 1}`}>
+          <div class="why-card">
             <span class="why-num">0{i + 1}</span>
             <h3 class="why-title">{point.title}</h3>
             <p class="why-desc">{point.description}</p>
@@ -125,6 +125,10 @@ const longDescription = tp?.longDescription ?? product.longDescription;
     </div>
   </section>
 </BaseLayout>
+
+<script>
+  import '../../scripts/motion/staggerReveal';
+</script>
 
 <style>
   .hero-inner { max-width: 760px; }

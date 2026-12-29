@@ -186,9 +186,9 @@ const enrichedHomeLabs = labProjects.map(lab => ({
         <h2>{th.productsHeading}</h2>
         <p class="section-description">{th.productsDesc}</p>
       </div>
-      <div class="grid-2">
-        {products.map((product, i) => (
-          <ProductCard product={product} featured class={`reveal reveal-delay-${(i % 3) + 1}`} />
+      <div class="grid-2" data-stagger>
+        {products.map((product) => (
+          <ProductCard product={product} featured />
         ))}
       </div>
     </div>
@@ -203,9 +203,9 @@ const enrichedHomeLabs = labProjects.map(lab => ({
         <h2>{th.labsHeading}</h2>
         <p class="section-description">{th.labsDesc}</p>
       </div>
-      <div class="grid-3">
-        {enrichedHomeLabs.map((lab, i) => (
-            <article class:list={['lab-card', 'reveal', `reveal-delay-${(i % 3) + 1}`]}>
+      <div class="grid-3" data-stagger>
+        {enrichedHomeLabs.map((lab) => (
+            <article class="lab-card">
               <div class="lab-card-top">
                 <span class:list={['lab-status', lab.status]}>
                   {lab.status === 'active' ? th.labActive : lab.status === 'wip' ? th.labWip : th.labComplete}
@@ -246,9 +246,9 @@ const enrichedHomeLabs = labProjects.map(lab => ({
         <h2>{th.gamesHeading}</h2>
         <p class="section-description">{th.gamesDesc}</p>
       </div>
-      <div class="grid-2">
-        {games.map((game, i) => (
-          <GameCard game={game} compact class={`reveal reveal-delay-${(i % 3) + 1}`} />
+      <div class="grid-2" data-stagger>
+        {games.map((game) => (
+          <GameCard game={game} compact />
         ))}
       </div>
     </div>
@@ -263,8 +263,8 @@ const enrichedHomeLabs = labProjects.map(lab => ({
         <h2>{th.writingHeading}</h2>
         <p class="section-description">{th.writingDesc}</p>
       </div>
-      <div class="grid-3">
-        {latestPosts.map((post, i) => (
+      <div class="grid-3" data-stagger>
+        {latestPosts.map((post) => (
           <BlogPostCard
             title={post.data.title}
             date={post.data.date}
@@ -272,7 +272,6 @@ const enrichedHomeLabs = labProjects.map(lab => ({
             tags={post.data.tags}
             slug={post.slug}
             linkedinUrl={post.data.linkedinUrl}
-            class={`reveal reveal-delay-${(i % 3) + 1}`}
           />
         ))}
       </div>
@@ -312,6 +311,10 @@ const enrichedHomeLabs = labProjects.map(lab => ({
   </section>
 
 </BaseLayout>
+
+<script>
+  import '../../scripts/motion/staggerReveal';
+</script>
 
 <style>
   /* ── HERO ── */

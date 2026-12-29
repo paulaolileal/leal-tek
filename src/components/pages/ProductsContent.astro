@@ -27,9 +27,9 @@ const base = locale === 'en' ? '/en' : '';
 
   <section class="products-section section-sm">
     <div class="container">
-      <div class="products-grid">
+      <div class="products-grid" data-stagger>
         {products.map((product, i) => (
-          <article class={`product-card reveal reveal-delay-${i + 1}`}>
+          <article class="product-card">
             <div class="card-top">
               <div class="card-header-row">
                 {product.logo && (
@@ -80,12 +80,16 @@ const base = locale === 'en' ? '/en' : '';
   </section>
 </BaseLayout>
 
+<script>
+  import '../../scripts/motion/staggerReveal';
+</script>
+
 <style>
   .hero-inner { max-width: 680px; }
   .hero-inner h1 { margin-top: var(--space-sm); margin-bottom: var(--space-lg); }
   .hero-sub { font-size: 1.1rem; color: var(--text-secondary); line-height: 1.7; max-width: 560px; }
 
-  .products-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-xl); }
+  .products-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--space-xl); }
   @media (max-width: 900px) { .products-grid { grid-template-columns: 1fr; } }
 
   .product-card {

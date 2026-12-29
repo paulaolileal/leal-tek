@@ -8,6 +8,10 @@ Decidido no estudo de redesign visual (2026-11-26, Agent Board card `c73cf1b4-c1
 
 Fundação implementada em 2026-12-29: Header e Footer persistidos entre páginas (o Header fica fora do fade, com `transition:animate="none"`), tokens de duração/easing em `global.css` e `registerScrollMotion` como única porta de entrada do GSAP. Convenções em `CLAUDE.md` ("Motion e navegação client-side").
 
+## Scroll storytelling e bento grids
+
+Implementado em 2026-12-29. Grids de cards revelam em sequência (`data-stagger` + `ScrollTrigger.batch`); `.reveal` fica só para blocos isolados. O "pin" é `position: sticky` com scroll nativo (features do MindCircle), sem `pin` do ScrollTrigger nem scroll-jacking. Bento grids mudam só o tamanho das células, preservando a ordem do DOM. Convenções em `CLAUDE.md`.
+
 ## Identidade visual: dark/gold, Barlow Condensed + Mulish
 
 Paleta e tipografia já em uso em `src/styles/global.css` (gold `#C8973A`/`#E0B05A`, dark `#0C0D0F`/`#111316`, display Barlow Condensed, body Mulish, mono JetBrains Mono). O redesign visual/motion em andamento aprofunda essa identidade (grain texture, gradiente mesh dourado, microinterações) em vez de substituí-la.

@@ -32,7 +32,6 @@ const enrichedLabs = labProjects.map((project, i) => {
     displayTagline: tc?.tagline ?? project.tagline,
     displayDescription: tc?.description ?? project.description,
     statusVariant,
-    delayClass: `project-card reveal reveal-delay-${(i % 3) + 1}`,
     idLabel: String(i + 1).padStart(2, "0"),
   };
 });
@@ -52,9 +51,9 @@ const enrichedLabs = labProjects.map((project, i) => {
 
   <section class="projects-section section-sm">
     <div class="container">
-      <div class="projects-grid">
+      <div class="projects-grid" data-stagger>
         {enrichedLabs.map(project => (
-            <article class={project.delayClass}>
+            <article class="project-card">
               <div class="card-top">
                 <div class="card-header">
                   <Badge variant={project.statusVariant}>
@@ -118,6 +117,10 @@ const enrichedLabs = labProjects.map((project, i) => {
   </section>
 </BaseLayout>
 
+<script>
+  import '../../scripts/motion/staggerReveal';
+</script>
+
 <style>
   .hero-inner { max-width: 680px; }
   .hero-inner h1 { margin-top: var(--space-sm); margin-bottom: var(--space-lg); line-height: 1; }
@@ -125,12 +128,22 @@ const enrichedLabs = labProjects.map((project, i) => {
 
   .projects-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: var(--space-lg);
   }
 
-  @media (max-width: 1100px) { .projects-grid { grid-template-columns: repeat(2, 1fr); } }
-  @media (max-width: 640px)  { .projects-grid { grid-template-columns: 1fr; } }
+  @media (max-width: 640px) { .projects-grid { grid-template-columns: 1fr; } }
+
+  /* Bento rhythm: each row is a pair (4+2, 2+4, 3+3), so DOM order is kept without holes. */
+  @media (min-width: 1101px) {
+    .projects-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+    .project-card { grid-column: span 2; }
+    .project-card:nth-child(6n + 1),
+    .project-card:nth-child(6n + 4) { grid-column: span 4; }
+    .project-card:nth-child(6n + 5),
+    .project-card:nth-child(6n) { grid-column: span 3; }
+    .project-card:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  }
 
   .project-card {
     background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-lg);

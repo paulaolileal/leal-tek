@@ -40,7 +40,7 @@ src/
   i18n/
     translations.ts  (strings PT/EN — type Locale = 'pt' | 'en')
     utils.ts         (getTranslations(locale) helper)
-  scripts/   (client-side: header, lightbox, scrollReveal, scrollRestoration, motion/scrollMotion)
+  scripts/   (client-side: header, lightbox, scrollReveal, scrollRestoration, motion/{scrollMotion,staggerReveal,featureStory})
   utils/
     techIcons.ts  (getTechIconClass(tech) → Devicons CSS class string or null)
   pages/
@@ -88,7 +88,7 @@ O campo `translations.*.labsContent` é um objeto keyed por `lab.id` com `{ tagl
 - `.section-label` — texto uppercase monospace dourado (usado antes de headings de seção)
 - `.gold-line` — linha decorativa dourada 48px × 2px (usada entre `.section-label` e o `<h2>`)
 - `.gold` — aplica `color: var(--gold-primary)`
-- `.reveal` — elemento começa invisível (`opacity: 0`, `translateY(24px)`) e anima para visível ao entrar no viewport; `src/scripts/scrollReveal.ts` registra um `IntersectionObserver` que adiciona `.visible` à classe; adicionar `.reveal-delay-1` a `.reveal-delay-4` para staggers
+- `.reveal` — elemento começa invisível (`opacity: 0`, `translateY(24px)`) e anima para visível ao entrar no viewport; `src/scripts/scrollReveal.ts` registra um `IntersectionObserver` que adiciona `.visible` à classe; adicionar `.reveal-delay-1` a `.reveal-delay-4` para staggers. Vale para blocos isolados (hero, cabeçalhos, CTA); grids de cards usam `data-stagger` (ver Motion)
 
 ### Lightbox de imagens (BaseLayout)
 Qualquer `<img>` com o atributo `data-lightbox` fica clicável e abre em um overlay fullscreen (fecha com clique fora, no `×` ou `Esc`). Markup e estilos vivem em `BaseLayout.astro` e o script em `src/scripts/lightbox.ts` — não duplicar por página. Usado nos prints de jogos e produtos (`.featured-screenshot img`, `.screenshot-img img`, screenshots do MindCircle); não usar em logos/ícones pequenos.
@@ -100,6 +100,9 @@ Qualquer `<img>` com o atributo `data-lightbox` fica clicável e abre em um over
 - **Scripts**: rodam uma única vez por sessão. Inicialize elementos da página em `astro:page-load`, limpe em `astro:before-swap` e prefira `<script>` processado (não `is:inline`).
 - **Header/Footer**: persistidos via `transition:persist` (chave por locale). O `src/scripts/header.ts` copia `class`/`href` dos links do Header novo; conteúdo do Header/Footer que varie por página precisa entrar nessa sincronização ou na chave.
 - **GSAP**: usar sempre `registerScrollMotion(seletorRaiz, setup)` de `src/scripts/motion/scrollMotion.ts`, no `<script>` da página — cuida do registro do ScrollTrigger, do revert entre páginas e do reduced-motion. Nunca importar no `BaseLayout`.
+- **Grids de cards**: para revelar em sequência, marque o contêiner com `data-stagger` (não use `.reveal` nos itens) e importe `src/scripts/motion/staggerReveal.ts` no `<script>` da página. Os itens são os filhos diretos. O CSS de pré-ocultação fica em `global.css`.
+- **Storytelling com "pin"**: usar `position: sticky` + ScrollTrigger só para destaque/progresso (`motion/featureStory.ts`, seção de features do MindCircle); nada de `pin`/scroll-jacking.
+- **Bento grids**: variar o tamanho das células por `grid-column`, sem `order` nem `grid-auto-flow: dense` — a ordem do DOM é a ordem de leitura.
 - **`prefers-reduced-motion`**: toda animação nova precisa de fallback sem movimento; o conteúdo deve ser visível sem o JS de animação. View transitions já são desativadas pelo Astro.
 
 ### Padrão de cabeçalho de seção

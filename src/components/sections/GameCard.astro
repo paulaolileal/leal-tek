@@ -9,9 +9,11 @@ interface Props {
   game: Game;
   class?: string;
   compact?: boolean;
+  /** Places the screenshot beside the content on wide viewports. */
+  wide?: boolean;
 }
 
-const { game, class: className, compact = false } = Astro.props;
+const { game, class: className, compact = false, wide = false } = Astro.props;
 const locale = (Astro.currentLocale ?? 'pt') as Locale;
 const t = getTranslations(locale);
 const tg = (t.gamesContent as Record<string, { tagline: string; description: string; features: string[]; disclaimer?: string }>)[game.id];
@@ -25,7 +27,7 @@ const features = tg?.features ?? game.features;
 const disclaimer = tg?.disclaimer ?? game.disclaimer;
 ---
 
-<article class:list={['game-card', className, { compact }]}>
+<article class:list={['game-card', className, { compact, wide }]}>
   {game.image && (
     <div class="game-screenshot">
       <img
@@ -38,44 +40,46 @@ const disclaimer = tg?.disclaimer ?? game.disclaimer;
     </div>
   )}
 
-  <div class="game-header">
-    <div class="game-meta">
-      <span class="game-players">👥 {game.players}</span>
-      <span class="game-time">⏱ {game.playTime}</span>
+  <div class="game-body">
+    <div class="game-header">
+      <div class="game-meta">
+        <span class="game-players">👥 {game.players}</span>
+        <span class="game-time">⏱ {game.playTime}</span>
+      </div>
+      <h3 class="game-name">{game.name}</h3>
+      <p class="game-tagline">{tagline}</p>
     </div>
-    <h3 class="game-name">{game.name}</h3>
-    <p class="game-tagline">{tagline}</p>
-  </div>
 
-  {!compact && <p class="game-description">{description}</p>}
+    {!compact && <p class="game-description">{description}</p>}
 
-  {!compact && (
-    <div class="game-features">
-      {features.slice(0, 4).map(f => (
-        <span class="feature-item">✓ {f}</span>
-      ))}
+    {!compact && (
+      <div class="game-features">
+        {features.slice(0, 4).map(f => (
+          <span class="feature-item">✓ {f}</span>
+        ))}
+      </div>
+    )}
+
+    {!compact && (
+      <div class="game-stack">
+        {game.techStack.map(tech => (
+          <TechBadge tech={tech} />
+        ))}
+      </div>
+    )}
+
+    {!compact && disclaimer && (
+      <p class="game-disclaimer">⚠ {disclaimer}</p>
+    )}
+
+    <div class="game-actions">
+      <Button href={game.demoUrl} variant="primary" size="sm" target="_blank" rel="noopener noreferrer">
+        {t.components.gamePlayNow}
+      </Button>
+      <Button href={detailHref} variant="ghost" size="sm">
+        {t.components.gameViewDetails}
+      </Button>
     </div>
-  )}
-
-  {!compact && (
-    <div class="game-stack">
-      {game.techStack.map(tech => (
-        <TechBadge tech={tech} />
-      ))}
-    </div>
-  )}
-
-  {!compact && disclaimer && (
-    <p class="game-disclaimer">⚠ {disclaimer}</p>
-  )}
-
-  <div class="game-actions">
-    <Button href={game.demoUrl} variant="primary" size="sm" target="_blank" rel="noopener noreferrer">
-      {t.components.gamePlayNow}
-    </Button>
-    <Button href={detailHref} variant="ghost" size="sm">
-      {t.components.gameViewDetails}
-    </Button>
   </div>
 </article>
 
@@ -113,6 +117,13 @@ const disclaimer = tg?.disclaimer ?? game.disclaimer;
   }
 
   .game-card:hover::before { opacity: 1; }
+
+  .game-body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-lg);
+    flex: 1;
+  }
 
   .game-screenshot {
     width: 100%;
@@ -209,5 +220,27 @@ const disclaimer = tg?.disclaimer ?? game.disclaimer;
 
   .game-card.compact .game-actions {
     margin-top: var(--space-sm);
+  }
+
+  @media (min-width: 900px) {
+    .game-card.wide { flex-direction: row; gap: 0; }
+
+    .game-card.wide .game-screenshot {
+      width: 55%;
+      height: auto;
+      min-height: 320px;
+      position: relative;
+      border-bottom: 0;
+      border-right: 1px solid var(--border);
+      /* The covers are wide banners on black: letterbox them instead of cropping the title. */
+      background: #000;
+    }
+
+    /* Out of flow so the image never dictates the card height. */
+    .game-card.wide .game-img {
+      position: absolute;
+      inset: 0;
+      object-fit: contain;
+    }
   }
 </style>

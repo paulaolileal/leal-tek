@@ -191,6 +191,19 @@ code, pre {
 .reveal-delay-3 { transition-delay: calc(var(--reveal-stagger) * 3); }
 .reveal-delay-4 { transition-delay: calc(var(--reveal-stagger) * 4); }
 
+/* ── Staggered Grid Reveal ────────────────────────────────── */
+/* Hides grid items until staggerReveal.ts takes over, so they do not flash before
+   animating. The animation expires on its own if the script never arrives. */
+@media (prefers-reduced-motion: no-preference) {
+  [data-stagger]:not([data-stagger-ready]) > * {
+    animation: stagger-prehide 4s step-end;
+  }
+}
+
+@keyframes stagger-prehide {
+  from { opacity: 0; }
+}
+
 /* ── Reduced Motion ───────────────────────────────────────── */
 /* View transitions are already disabled by Astro's ClientRouter in this case. */
 @media (prefers-reduced-motion: reduce) {

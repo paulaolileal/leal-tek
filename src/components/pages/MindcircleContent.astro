@@ -49,12 +49,12 @@ const ctaUrl = product.externalUrl!;
 
   <section class="screenshots-section section-sm">
     <div class="container">
-      <div class="screenshots-grid">
-        <figure class="screenshot-card reveal reveal-delay-1">
+      <div class="screenshots-grid" data-stagger>
+        <figure class="screenshot-card">
           <img src="/images/mc-home.png" alt="MindCircle — página inicial" loading="lazy" data-lightbox />
           <figcaption>{tm.screenshotHomeCaption}</figcaption>
         </figure>
-        <figure class="screenshot-card reveal reveal-delay-2">
+        <figure class="screenshot-card">
           <img src="/images/mc-diagram.png" alt="MindCircle — canvas de diagrama" loading="lazy" data-lightbox />
           <figcaption>{tm.screenshotDiagramCaption}</figcaption>
         </figure>
@@ -69,9 +69,9 @@ const ctaUrl = product.externalUrl!;
         <span class="gold-line"></span>
         <h2>{tm.problemsHeading}</h2>
       </div>
-      <div class="problems-grid">
+      <div class="problems-grid" data-stagger>
         {tm.problems.map((problem, i) => (
-          <div class={`problem-card reveal reveal-delay-${i + 1}`}>
+          <div class="problem-card">
             <span class="problem-num">0{i + 1}</span>
             <h3 class="problem-title">{problem.title}</h3>
             <p class="problem-desc">{problem.description}</p>
@@ -82,15 +82,20 @@ const ctaUrl = product.externalUrl!;
   </section>
 
   <section class="features-section section-sm">
-    <div class="container">
-      <div class="section-header reveal">
-        <span class="section-label">{tm.featuresLabel}</span>
-        <span class="gold-line"></span>
-        <h2>{tm.featuresHeading}</h2>
+    <div class="container features-story">
+      <div class="features-intro">
+        <div class="section-header reveal">
+          <span class="section-label">{tm.featuresLabel}</span>
+          <span class="gold-line"></span>
+          <h2>{tm.featuresHeading}</h2>
+        </div>
+        <div class="features-progress" aria-hidden="true">
+          <span class="features-progress-bar"></span>
+        </div>
       </div>
-      <div class="features-grid">
+      <div class="features-grid" data-stagger>
         {features.map((feature: { title: string; description: string }, i: number) => (
-          <div class={`feature-card reveal reveal-delay-${(i % 3) + 1}`}>
+          <div class="feature-card">
             <span class="feature-num">0{i + 1}</span>
             <h3 class="feature-title">{feature.title}</h3>
             <p class="feature-desc">{feature.description}</p>
@@ -107,9 +112,9 @@ const ctaUrl = product.externalUrl!;
         <span class="gold-line"></span>
         <h2>{tm.pricingHeading}</h2>
       </div>
-      <div class="pricing-grid">
+      <div class="pricing-grid" data-stagger>
         {tm.plans.map((plan, i) => (
-          <div class={`pricing-card reveal reveal-delay-${i + 1}${i === 1 ? ' pricing-card--featured' : ''}`}>
+          <div class:list={['pricing-card', { 'pricing-card--featured': i === 1 }]}>
             <div class="plan-header">
               <span class="plan-name">{plan.name}</span>
               {i === 1 && <span class="plan-badge">Popular</span>}
@@ -168,6 +173,11 @@ const ctaUrl = product.externalUrl!;
     </div>
   </section>
 </BaseLayout>
+
+<script>
+  import '../../scripts/motion/staggerReveal';
+  import '../../scripts/motion/featureStory';
+</script>
 
 <style>
   .hero-inner { max-width: 760px; }
@@ -251,6 +261,29 @@ const ctaUrl = product.externalUrl!;
   .feature-num   { font-family: var(--font-mono); font-size: 0.7rem; color: var(--gold-dim); letter-spacing: 0.1em; }
   .feature-title { font-size: 1.1rem; font-weight: 700; color: var(--text-primary); }
   .feature-desc  { font-size: 0.875rem; color: var(--text-secondary); line-height: 1.65; }
+
+  .features-progress { display: none; }
+
+  /* Light "pin": the intro sticks while the features scroll by, with native scrolling. */
+  @media (min-width: 901px) {
+    .features-story { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-2xl); }
+    .features-intro {
+      position: sticky; top: calc(var(--header-height) + var(--space-2xl));
+      align-self: start;
+    }
+    .features-grid { grid-template-columns: 1fr; }
+    .feature-card { min-height: 180px; justify-content: center; }
+  }
+
+  @media (min-width: 901px) and (prefers-reduced-motion: no-preference) {
+    .features-progress { display: block; width: 2px; height: 120px; background: var(--border-accent); }
+    .features-progress-bar {
+      display: block; width: 100%; height: 100%;
+      background: var(--gold-primary);
+      transform: scaleY(0); transform-origin: top;
+    }
+    .feature-card.is-active { border-color: var(--gold-primary); }
+  }
 
   /* Pricing */
   .pricing-section { border-top: 1px solid var(--border); }

@@ -49,9 +49,9 @@ const posts = (await getCollection('blog')).sort(
   <section class="blog-list section-sm">
     <div class="container">
       {posts.length > 0 ? (
-        <div class="posts-grid">
-          {posts.map((entry, i) => (
-            <div class:list={['card-wrapper reveal', `reveal-delay-${Math.min(i + 1, 4)}`]}>
+        <div class="posts-grid" data-stagger>
+          {posts.map((entry) => (
+            <div class="card-wrapper">
               <BlogPostCard
                 title={entry.data.title}
                 date={entry.data.date}
@@ -81,6 +81,10 @@ const posts = (await getCollection('blog')).sort(
   </section>
 </BaseLayout>
 
+<script>
+  import '../../scripts/motion/staggerReveal';
+</script>
+
 <style>
   .blog-hero {
     padding-block: var(--space-4xl) var(--space-2xl);
@@ -108,7 +112,7 @@ const posts = (await getCollection('blog')).sort(
   .deco-count { font-family: var(--font-display); font-size: 3.5rem; font-weight: 800; line-height: 1; color: var(--text-primary); letter-spacing: -0.02em; }
   .deco-label { font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-muted); }
 
-  .posts-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: var(--space-xl); }
+  .posts-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-xl); }
   .card-wrapper { height: 100%; }
   .card-wrapper :global(.blog-card) { height: 100%; }
 
@@ -116,6 +120,19 @@ const posts = (await getCollection('blog')).sort(
   .empty-icon  { width: 72px; height: 72px; border-radius: var(--radius-lg); background: var(--bg-card); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; color: var(--text-muted); }
   .empty-title { font-size: 1.25rem; color: var(--text-primary); }
   .empty-sub   { font-size: 0.9375rem; color: var(--text-secondary); line-height: 1.6; margin-top: calc(var(--space-sm) * -1); }
+
+  /* The latest post takes two cells; the last card stretches over any leftover cells. */
+  @media (min-width: 1101px) {
+    .card-wrapper:first-child { grid-column: span 2; }
+    .card-wrapper:last-child:nth-child(3n) { grid-column: 1 / -1; }
+    .card-wrapper:last-child:nth-child(3n + 1):not(:first-child) { grid-column: span 2; }
+  }
+
+  @media (min-width: 769px) and (max-width: 1100px) {
+    .posts-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .card-wrapper:first-child,
+    .card-wrapper:last-child:nth-child(even) { grid-column: 1 / -1; }
+  }
 
   @media (max-width: 768px) {
     .hero-inner { flex-direction: column; align-items: flex-start; }
