@@ -40,7 +40,7 @@ src/
   i18n/
     translations.ts  (strings PT/EN — type Locale = 'pt' | 'en')
     utils.ts         (getTranslations(locale) helper)
-  scripts/   (client-side: header, lightbox, scrollReveal, scrollRestoration, motion/{scrollMotion,staggerReveal,featureStory})
+  scripts/   (client-side: header, lightbox, scrollReveal, scrollRestoration, motion/{scrollMotion,staggerReveal,featureStory,heroIntro})
   utils/
     techIcons.ts  (getTechIconClass(tech) → Devicons CSS class string or null)
   pages/
@@ -99,10 +99,11 @@ Qualquer `<img>` com o atributo `data-lightbox` fica clicável e abre em um over
 
 - **Scripts**: rodam uma única vez por sessão. Inicialize elementos da página em `astro:page-load`, limpe em `astro:before-swap` e prefira `<script>` processado (não `is:inline`).
 - **Header/Footer**: persistidos via `transition:persist` (chave por locale). O `src/scripts/header.ts` copia `class`/`href` dos links do Header novo; conteúdo do Header/Footer que varie por página precisa entrar nessa sincronização ou na chave.
-- **GSAP**: usar sempre `registerScrollMotion(seletorRaiz, setup)` de `src/scripts/motion/scrollMotion.ts`, no `<script>` da página — cuida do registro do ScrollTrigger, do revert entre páginas e do reduced-motion. Nunca importar no `BaseLayout`.
+- **GSAP**: usar sempre `registerScrollMotion(seletorRaiz, setup)` de `src/scripts/motion/scrollMotion.ts`, no `<script>` da página — cuida do registro do ScrollTrigger, do revert entre páginas e do reduced-motion. Nunca importar no `BaseLayout`. O setup roda assim que o script carrega (sem esperar imagens) e a cada `astro:page-load`. O script continua carregado nas páginas seguintes, então o seletor raiz precisa ser exclusivo da página (`.hero` é compartilhado; a home usa `[data-home-hero]`).
 - **Grids de cards**: para revelar em sequência, marque o contêiner com `data-stagger` (não use `.reveal` nos itens) e importe `src/scripts/motion/staggerReveal.ts` no `<script>` da página. Os itens são os filhos diretos. O CSS de pré-ocultação fica em `global.css`.
 - **Storytelling com "pin"**: usar `position: sticky` + ScrollTrigger só para destaque/progresso (`motion/featureStory.ts`, seção de features do MindCircle); nada de `pin`/scroll-jacking.
 - **Bento grids**: variar o tamanho das células por `grid-column`, sem `order` nem `grid-auto-flow: dense` — a ordem do DOM é a ordem de leitura.
+- **Hero da home**: timeline de entrada + float loops em `src/scripts/motion/heroIntro.ts`. Elementos com `data-intro` ficam ocultos até o script assumir (com fallback CSS de 3s); um elemento novo do hero que entre na timeline precisa estar dentro de um `data-intro`. Não animar `transform` por CSS em elementos que o GSAP move.
 - **`prefers-reduced-motion`**: toda animação nova precisa de fallback sem movimento; o conteúdo deve ser visível sem o JS de animação. View transitions já são desativadas pelo Astro.
 
 ### Padrão de cabeçalho de seção
