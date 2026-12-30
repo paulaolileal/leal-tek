@@ -1,0 +1,52 @@
+# Development environment for the runner: `mise bootstrap --yes --update --only packages,tools,task`
+
+[tools]
+# npm, the package manager, ships with Node.
+node = "22"
+
+# System libraries and fonts required by Playwright's Chromium on Debian 12, used by
+# `npm run screenshots`. Mirrors Playwright's own list; xvfb is left out because captures
+# are headless and `screenshots:login` needs a real desktop.
+[bootstrap.packages]
+"apt:fonts-freefont-ttf" = "latest"
+"apt:fonts-ipafont-gothic" = "latest"
+"apt:fonts-liberation" = "latest"
+"apt:fonts-noto-color-emoji" = "latest"
+"apt:fonts-tlwg-loma-otf" = "latest"
+"apt:fonts-unifont" = "latest"
+"apt:fonts-wqy-zenhei" = "latest"
+"apt:libasound2" = "latest"
+"apt:libatk-bridge2.0-0" = "latest"
+"apt:libatk1.0-0" = "latest"
+"apt:libatspi2.0-0" = "latest"
+"apt:libcairo2" = "latest"
+"apt:libcups2" = "latest"
+"apt:libdbus-1-3" = "latest"
+"apt:libdrm2" = "latest"
+"apt:libfontconfig1" = "latest"
+"apt:libfreetype6" = "latest"
+"apt:libgbm1" = "latest"
+"apt:libglib2.0-0" = "latest"
+"apt:libnspr4" = "latest"
+"apt:libnss3" = "latest"
+"apt:libpango-1.0-0" = "latest"
+"apt:libx11-6" = "latest"
+"apt:libxcb1" = "latest"
+"apt:libxcomposite1" = "latest"
+"apt:libxdamage1" = "latest"
+"apt:libxext6" = "latest"
+"apt:libxfixes3" = "latest"
+"apt:libxkbcommon0" = "latest"
+"apt:libxrandr2" = "latest"
+"apt:xfonts-scalable" = "latest"
+
+[tasks.bootstrap]
+description = "Install dependencies and check that the project is ready for development"
+env = { ASTRO_TELEMETRY_DISABLED = "1" }
+run = [
+  "npm ci --no-audit --no-fund",
+  "npx --no-install playwright install chromium",
+  # Screenshot tooling: headless Chromium launches and the bundled ffmpeg runs.
+  """node --input-type=module -e "import { chromium } from 'playwright'; import ffmpeg from 'ffmpeg-static'; import { execFileSync } from 'node:child_process'; execFileSync(ffmpeg, ['-version']); await (await chromium.launch()).close();" """,
+  "npm run build",
+]

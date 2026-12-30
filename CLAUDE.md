@@ -7,6 +7,8 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 Site estático portfolio/empresa da Paula Leal. Deploy em `lealtek.com` via Coolify (self-hosted, VPS Hostinger) — migrado do DigitalOcean App Platform em 2026-10-17.
 
 ## Commands
+Ambiente declarado em `mise.toml` (Node, libs do Chromium e task `bootstrap`, que instala as dependências e roda o build): `mise bootstrap --yes --only packages,tools,task`. Ao mudar uma ferramenta ou pacote de sistema, atualize o arquivo.
+
 ```bash
 npm run dev                    # dev server em localhost:4321
 npm run build                  # gera dist/ (output estático)

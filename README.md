@@ -114,6 +114,12 @@ Tema dark por padrão com toggle claro/escuro (salvo em `localStorage`).
 
 ## Comandos
 
+O ambiente de desenvolvimento está declarado em `mise.toml`. Com o [mise](https://mise.jdx.dev) instalado (Debian 12, para os pacotes de sistema):
+
+```bash
+mise bootstrap --yes --only packages,tools,task
+```
+
 ```bash
 npm run dev       # servidor de desenvolvimento em localhost:4321
 npm run build     # gera dist/ (output estático)

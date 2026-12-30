@@ -6,6 +6,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Added
+
+- `mise.toml` declaring the development environment (Node 22, Playwright Chromium system libraries and a `bootstrap` task that installs dependencies and builds the site).
+
+## [2026-12-30]
+
 ### Changed
 
 - Images are optimized at build time (`astro:assets`): responsive WebP, lazy loading below the fold, and they now live in `src/assets/images/`. The animated GIFs became MP4 videos with a poster, played only near the viewport and not under `prefers-reduced-motion`; the lightbox handles videos and the screenshot tool now records MP4.
